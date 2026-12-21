@@ -77,3 +77,16 @@ h2{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mut);
 .foot .nm{letter-spacing:.32em;text-transform:uppercase}
 .idx.home-list .h{font-size:20px;font-weight:300}
 .idx.home-list a{padding:22px 0}
+
+/* Início: o Sobre abre como gaveta, sem sair da página */
+.drw-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.drw-p[hidden]{display:grid}
+.drw.open .drw-p{grid-template-rows:1fr}
+.drw-i{overflow:hidden;min-height:0;padding-left:48px}
+.drw-i p{margin:0 0 6px;color:var(--mut);font-size:15px;line-height:1.55}
+.drw-i p:last-child{padding-bottom:22px}
+.drw-i a{color:var(--ink)}
+.drw .drw-t .go{transition:transform .2s,color .15s}
+.drw.open .drw-t .go{transform:rotate(90deg);color:var(--ink)}
+.drw.open .drw-t:hover .go{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.drw-p,.drw .drw-t .go{transition:none}}

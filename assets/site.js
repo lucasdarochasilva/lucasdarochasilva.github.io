@@ -10,3 +10,14 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
   draw();
 })();
+
+// Início: "Sobre" abre uma gaveta ali mesmo (o link /sobre/ continua valendo sem JavaScript e nas outras páginas).
+(()=>{
+  const li=document.querySelector('.drw'); if(!li) return;
+  const t=li.querySelector('.drw-t'), p=li.querySelector('.drw-p');
+  const set=o=>{li.classList.toggle('open',o);t.setAttribute('aria-expanded',o);p.hidden=false;p.inert=!o;try{history.replaceState(null,'',o?'#sobre':location.pathname)}catch(e){}};
+  p.hidden=false; p.inert=true;
+  t.addEventListener('click',e=>{e.preventDefault();set(!li.classList.contains('open'))});
+  document.querySelectorAll('.nav a[href="/sobre/"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(true);t.focus({preventScroll:true});li.scrollIntoView({block:'nearest',behavior:'smooth'})}));
+  if(location.hash==='#sobre') set(true);
+})();
