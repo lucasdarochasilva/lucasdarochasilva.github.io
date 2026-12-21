@@ -1,4 +1,4 @@
-// Year Map 2027 · ferramenta de planejamento anual (antes "Planta do Ano")
+// Year Map 2027 (em PT: Mapa do Ano 2027) · ferramenta de planejamento anual (antes "Planta do Ano")
 // Conceitos dos livros: em PT aparecem traduzidos; em EN, com os nomes originais:
 //   The ONE Thing: Focusing Question, Goal Setting to the Now, time blocking
 //   The 12 Week Year: 12-week goals, tactics, lead/lag indicators, weekly score (85%), Week 13
@@ -735,9 +735,9 @@ const A = {
   addCel: () => { S.celebs.push(''); save(); render(); },
   delCel: e => { S.celebs.splice(+e.dataset.i, 1); save(); render(); },
   testCel: () => celebrate(),
-  export: () => { dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `year-map-2027-${iso(today0())}.json`); try { localStorage.setItem(EXP, String(Date.now())); } catch (e) {} mini(); },
+  export: () => { dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `${L('mapa-do-ano-2027', 'year-map-2027')}-${iso(today0())}.json`); try { localStorage.setItem(EXP, String(Date.now())); } catch (e) {} mini(); },
   import: () => $('#file').click(),
-  ics: () => dl(new Blob([ics()], { type: 'text/calendar' }), 'year-map-2027-weekly-reviews.ics'),
+  ics: () => dl(new Blob([ics()], { type: 'text/calendar' }), L('mapa-do-ano-2027-revisoes-semanais.ics', 'year-map-2027-weekly-reviews.ics')),
   print: () => print(),
   reset: () => { if (confirm(L('Apagar todos os dados desta ferramenta neste navegador? Exporte antes se quiser guardar.', 'Erase all of this tool’s data in this browser? Export first if you want to keep it.')) && confirm(L('Tem certeza? Não dá para desfazer.', 'Are you sure? This can’t be undone.'))) { S = blank(); try { localStorage.removeItem(KEY); } catch (e) {} render(); } }
 };
