@@ -61,8 +61,19 @@ h2{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mut);
 .foot a:hover{color:var(--ink)}
 
 @media(max-width:600px){
-  .bar{margin-bottom:52px}.home{letter-spacing:.22em;font-size:12px}.nav{gap:14px}
+  .bar{margin-bottom:52px;align-items:flex-start}.home{letter-spacing:.22em;font-size:12px;max-width:9em;line-height:1.6}.nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}
   .crumb{margin:-26px 0 26px}
   .idx a{grid-template-columns:34px 1fr auto}.idx .h{font-size:16px}
 }
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+/* idioma: o par PT/EN fica no HTML e o CSS mostra só o escolhido (assets/lang.js) */
+:root:not([data-lang=en]) body [lang=en],:root[data-lang=en] body [lang=pt]{display:none!important}
+.lng{display:flex;align-items:center;gap:0;margin-left:-8px}
+.lng button{border:0;background:none;padding:4px 5px;font:inherit;font-size:11px;letter-spacing:.14em;color:var(--mut);cursor:pointer;line-height:1}
+.lng button:hover,.lng button[aria-pressed=true]{color:var(--ink)}
+.lng button+button{border-left:1px solid var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot .nm{letter-spacing:.32em;text-transform:uppercase}
+.idx.home-list .h{font-size:20px;font-weight:300}
+.idx.home-list a{padding:22px 0}
