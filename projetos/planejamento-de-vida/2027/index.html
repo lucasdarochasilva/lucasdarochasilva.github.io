@@ -10,7 +10,10 @@
 <meta property="og:title" content="Planta do Ano 2027 · Lucas da Rocha Silva">
 <meta property="og:description" content="Planeje o ano por metas, com linha do tempo do ano aos dias.">
 <meta property="og:url" content="https://lucasdarochasilva.github.io/projetos/planejamento-de-vida/2027/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lucasdarochasilva.github.io/og-planta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lucasdarochasilva.github.io/projetos/planejamento-de-vida/2027/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -109,6 +112,9 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mut) 65%,
 .x:hover{color:var(--ink)}
 .hint{font-size:12.5px;color:var(--mut);margin:8px 0 0;max-width:70ch}
 .hint b{color:var(--ink)}
+.tlhint .coarse{display:none}@media(pointer:coarse){.tlhint .fine{display:none}.tlhint .coarse{display:inline}}
+.warn{border-left:2px solid #c0392b;padding:8px 0 8px 16px;margin:0 0 28px;font-size:13.5px}
+.lnk{all:unset;cursor:pointer;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
 .tip{border-left:1px solid var(--ac);padding:2px 0 2px 16px;font-size:13.5px;margin:0 0 28px;max-width:78ch;color:var(--mut)}
 .tip b{color:var(--ink)}
 .empty{color:var(--mut);font-size:13px;padding:16px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
@@ -230,8 +236,10 @@ input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mut) 65%,
 <section class="tlw" aria-label="Linha do tempo do ano">
   <div class="tlhead"><div class="tlcrumb" id="tlCrumb"></div><div class="tlctl" id="tlCtl"></div></div>
   <div class="tl"><div class="tlgut" id="tlGut"></div><div class="tlplot" id="tlPlot"></div></div>
-  <p class="tlhint">Clique num ciclo ou numa semana para aproximar. Arraste para os lados para andar no tempo; use a pinça do trackpad (ou Ctrl + roda) para dar zoom.</p>
+  <p class="tlhint"><span class="fine">Clique num ciclo ou numa semana para aproximar. Arraste para os lados para andar no tempo; use a pinça do trackpad (ou Ctrl + roda) para dar zoom.</span><span class="coarse">Toque num ciclo ou numa semana para aproximar. Use os botões Ano, Ciclo e Semana para mudar a escala, e ‹ › para andar no tempo.</span></p>
 </section>
+
+<div class="warn" id="saveWarn" role="alert" hidden><b>Não foi possível salvar neste navegador.</b> Pode ser uma aba anônima ou a memória cheia. O que você escrever agora some ao fechar a página: <button class="lnk" data-a="export">exporte uma cópia</button>.</div>
 
 <div class="app">
   <aside class="side"><ul class="tabs" id="tabs" role="tablist"></ul><div class="mini" id="mini"></div></aside>

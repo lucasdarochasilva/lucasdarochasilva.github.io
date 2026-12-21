@@ -51,7 +51,13 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { S = blank(); }
 S = Object.assign(blank(), S);
 let saveT;
-const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} mini(); drawTL(); }, 250); };
+// se o navegador recusar salvar (aba anônima, memória cheia), avisa e oferece exportar
+const saveOK = ok => { const w = $('#saveWarn'); if (w) w.hidden = ok; };
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); saveOK(true); } catch (e) { saveOK(false); } mini(); drawTL(); }, 250); };
+// lembrete de cópia: data da última exportação fica numa chave separada
+const EXP = KEY + '_export';
+const daysSinceExport = () => { try { const t = +localStorage.getItem(EXP); return t ? Math.floor((Date.now() - t) / 864e5) : null; } catch (e) { return null; } };
+const hasData = () => JSON.stringify(S) !== JSON.stringify(Object.assign(blank(), {}));
 
 // caminho "a.b.#id.c": segmento com # procura item por id numa lista
 function walk(path, create) {
@@ -268,16 +274,31 @@ function mini() {
   if (g < 0) s = `O ano começa em <b>${-dOff(today0())} dias</b> (seg, 4 jan). Bom momento para montar a base.`;
   else if (g > 51) s = `O ano de 2027 terminou. Hora da Annual Review.`;
   else { const sc = score(g); s = `Agora: <b>ciclo ${cyc(g) + 1}, semana ${wk(g)}</b>.${sc != null ? ` Weekly score: <b>${pct(sc)}</b>.` : ''}`; }
-  el.innerHTML = s + `<br><br>Tiny habits ativos: <b>${activeHabits().length}</b>`;
+  const de = daysSinceExport(), late = hasData() && (de == null || de >= 30);
+  el.innerHTML = s + `<br><br>Tiny habits ativos: <b>${activeHabits().length}</b>` + (late ? `<br><br>Cópia de segurança: <b>${de == null ? 'nenhuma ainda' : 'há ' + de + ' dias'}</b>. <button class="lnk" data-a="export">Exportar agora</button>` : '');
 }
 function render() {
   tabs(); mini(); drawTL();
   const y = scrollY;
   $('#pane').innerHTML = (V[UI.tab] || V.hoje)();
+  labelize($('#pane'));
   scrollTo(0, y);
 }
 const go = k => { UI.tab = k; history.replaceState(null, '', '#' + k); render(); const top = $('.app').getBoundingClientRect().top + scrollY - 16; if (scrollY > top) scrollTo(0, top); };
 
+// campos sem rótulo ligado recebem aria-label: o rótulo visível antes dele, o rótulo da linha ou o placeholder
+function labelize(root) {
+  root.querySelectorAll('input:not([type=file]),textarea,select').forEach(el => {
+    if (el.getAttribute('aria-label')) return;
+    const prev = el.previousElementSibling, row = el.closest('.r,.row,.chk,.habit,.card');
+    let t = prev && prev.matches('label.f,.l,.hint') ? prev.textContent : '';
+    if (!t && el.type === 'range' && prev) t = 'Nota de 0 a 10: ' + prev.textContent;
+    if (!t && el.type === 'checkbox') t = 'Feito';
+    if (!t && row) { const l = row.querySelector('.l,label.f'); if (l) t = l.textContent; }
+    if (!t) t = el.placeholder || '';
+    if (t) el.setAttribute('aria-label', t.trim());
+  });
+}
 const B = k => `<span class="book">${k}</span>`;
 const inp = (path, ph = '', cls = '') => `<input type="text" class="${cls}" data-b="${path}" value="${esc(getP(path))}" placeholder="${esc(ph)}">`;
 const ta = (path, ph = '', rows = 3) => `<textarea data-b="${path}" rows="${rows}" placeholder="${esc(ph)}">${esc(getP(path))}</textarea>`;
@@ -313,7 +334,7 @@ V.hoje = () => {
   const hs = activeHabits();
   const yest = iso(addD(today0(), -1));
   return `
-  ${pre ? `<div class="tip"><b>Faltam ${-dOff(today0())} dias para o ano começar</b> (segunda, 4 de janeiro de 2027). Os quatro ciclos de 13 semanas vão até 2 de janeiro de 2028. Use estes dias para montar a base, de cima para baixo.</div>` :
+  ${pre ? `<div class="tip"><b>Faltam ${-dOff(today0())} dias para o ano começar</b> (segunda, 4 de janeiro de 2027). Os quatro ciclos de 12 semanas, cada um seguido da Week 13 de revisão, vão até 2 de janeiro de 2028. Use estes dias para montar a base, de cima para baixo.</div>` :
   g > 51 ? `<div class="tip">O ano de planejamento terminou. Vá em <b>Reviews</b> e faça a Annual Review.</div>` :
   `<div class="tip">Hoje: <b>ciclo ${c + 1}, semana ${wk(g)}</b>${wk(g) === 13 ? ' — Week 13: sem tactics novas; revise o ciclo e celebre.' : ''}</div>`}
 
@@ -480,7 +501,7 @@ V.semana = () => {
   const scores = Array.from({ length: 12 }, (_, i) => score(G(c, i + 1)));
   return `
   <div class="weeknav"><button class="btn sm" data-a="wkStep" data-d="-1" ${g <= 0 ? 'disabled' : ''}>‹</button>
-  <select data-a="wkSel">${Array.from({ length: 52 }, (_, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>${wLabel(i)}</option>`).join('')}</select>
+  <select data-a="wkSel" aria-label="Escolher a semana">${Array.from({ length: 52 }, (_, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>${wLabel(i)}</option>`).join('')}</select>
   <button class="btn sm" data-a="wkStep" data-d="1" ${g >= 51 ? 'disabled' : ''}>›</button>
   ${curG() >= 0 && curG() <= 51 && curG() !== g ? `<button class="btn sm ghost" data-a="wkNow">esta semana</button>` : ''}</div>
 
@@ -648,7 +669,7 @@ V.reviews = () => `
   <div class="card">${[['vals', 'What are the core values that drive my life and work?'], ['live', 'How am I living and working with integrity right now?'], ['raise', 'How can I set a higher standard in the future?']].map(([k, n]) => `<label class="f">${n}</label>${ta(`integ.${k}`, '', 2)}`).join('')}</div>
 
   <h2>Seus dados</h2>
-  <p class="lead">Tudo fica salvo apenas neste navegador, neste aparelho. Nada é enviado a servidor nenhum. Exporte um arquivo de vez em quando como cópia de segurança, ou para levar a outro aparelho.</p>
+  <p class="lead">Tudo fica salvo apenas neste navegador, neste aparelho. Nada é enviado a servidor nenhum. Exporte um arquivo de vez em quando como cópia de segurança, ou para levar a outro aparelho. Limpar os dados do navegador apaga tudo, e o Safari pode apagar sozinho depois de 7 dias sem abrir o site.</p>
   <div class="row"><button class="btn pri" data-a="export">Exportar .json</button><button class="btn" data-a="import">Importar…</button><button class="btn" data-a="ics">Weekly reviews na agenda .ics</button><button class="btn" data-a="print">Imprimir</button><button class="btn ghost" data-a="reset">apagar tudo</button></div>
   <input type="file" id="file" accept="application/json,.json" hidden>
   <p class="hint">O arquivo .ics cria um lembrete de weekly review (domingo, 19 h) nas 52 semanas e marca as Week 13. Importe no Google Agenda ou no Calendário.</p>`;
@@ -699,7 +720,7 @@ const A = {
   addCel: () => { S.celebs.push(''); save(); render(); },
   delCel: e => { S.celebs.splice(+e.dataset.i, 1); save(); render(); },
   testCel: () => celebrate(),
-  export: () => dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `planta-do-ano-2027-${iso(today0())}.json`),
+  export: () => { dl(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), `planta-do-ano-2027-${iso(today0())}.json`); try { localStorage.setItem(EXP, String(Date.now())); } catch (e) {} mini(); },
   import: () => $('#file').click(),
   ics: () => dl(new Blob([ics()], { type: 'text/calendar' }), 'planta-do-ano-2027-weekly-reviews.ics'),
   print: () => print(),
