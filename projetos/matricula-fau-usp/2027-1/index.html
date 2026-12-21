@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-title-en="FAU Timetable 2027.1 · build your timetable">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade 2027.1 FAU · monte sua grade</title>
-<meta name="description" content="Monte sua grade do 1º semestre de 2027 da FAU USP: graduação em Arquitetura e Urbanismo e Design, e pós AU e Design. Veja choques, compare cenários e exporte PDF, PNG ou Google Agenda.">
+<meta name="description" content="Monte sua grade do 1º semestre de 2027 da FAU USP: graduação em Arquitetura e Urbanismo e Design, e pós AU e Design. Veja choques, compare cenários e exporte PDF, PNG ou Google Agenda." data-content-en="Build your FAU USP timetable for the 1st semester of 2027: undergraduate Architecture and Urbanism and Design, plus graduate AU and Design. See clashes, compare scenarios and export to PDF, PNG or Google Calendar.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Grade 2027.1 FAU">
@@ -176,17 +176,19 @@ dialog.wide{max-width:min(760px,94vw)}
 @media(max-width:820px){html,body{height:auto}.app{display:flex;flex-direction:column-reverse;height:auto}aside{height:auto;border-right:0;border-top:1px solid var(--line)}.list{overflow:visible}main{overflow:visible;height:auto;padding-top:22px}.dh{top:0}.stamp{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp>div{border-left:0;border-top:1px solid var(--line);padding-left:0}.stamp>div:first-child{grid-column:1/-1;border-top:0}.stamp>div:nth-child(3),.stamp>div:nth-child(5){border-left:1px solid var(--line);padding-left:14px}.legend{margin-left:0}}
 @media(max-width:600px){.acts .btn{flex:1 1 calc(50% - 6px);padding:0 8px;font-size:12.5px}.legend{gap:6px 12px}.sheet{grid-template-columns:30px repeat(5,minmax(0,1fr))}.blk{padding:3px 3px;font-size:10.5px}.blk i{display:none}.dh{font-size:9.5px;padding:7px 2px;letter-spacing:.08em}h1{font-size:20px}.sbar .home{letter-spacing:.2em;font-size:11px}.sbar nav{gap:14px}}
 @media(prefers-reduced-motion:reduce){.blk{transition:none}}
+:root:not([data-lang=en]) body [lang=en],:root[data-lang=en] body [lang=pt]{display:none!important}
+.lng{display:flex;align-items:center;margin-left:-6px}.lng button{border:0;background:none;padding:4px 5px;font:inherit;font-size:11px;letter-spacing:.14em;color:var(--mut);cursor:pointer;line-height:1}.lng button:hover,.lng button[aria-pressed=true]{color:var(--ink)}.lng button+button{border-left:1px solid var(--line)}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:var(--mut);margin:0 0 20px;letter-spacing:.02em}.crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:var(--ink)}.crumb b{color:var(--ink);font-weight:400}
 </style>
-<script>try{const t=localStorage.getItem('grade2027_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const r=document.documentElement,t=localStorage.getItem('grade2027_theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('site_lang')==='en'){r.dataset.lang='en';r.lang='en'}}catch(e){}</script>
 </head>
 <body>
 <div class="app">
 <aside>
   <div class="top">
-    <div class="hrow"><h1>Disciplinas 2027.1</h1><button class="thm" id="thm" type="button"></button></div>
-    <p class="sub">Clique para pôr na grade · clique num horário vazio da grade para ver o que cabe ali</p>
-    <input id="q" type="search" aria-label="Buscar disciplinas por código, nome ou docente" placeholder="Buscar código, nome ou docente" autocomplete="off">
+    <div class="hrow"><h1><span lang="pt">Disciplinas 2027.1</span><span lang="en">Courses 2027.1</span></h1><button class="thm" id="thm" type="button"></button></div>
+    <p class="sub"><span lang="pt">Clique para pôr na grade · clique num horário vazio da grade para ver o que cabe ali</span><span lang="en">Click to add to your timetable · click an empty slot on the timetable to see what fits there</span></p>
+    <input id="q" type="search" aria-label="Buscar disciplinas por código, nome ou docente" data-aria-label-en="Search courses by code, name or instructor" placeholder="Buscar código, nome ou docente" data-placeholder-en="Search code, name or instructor" autocomplete="off">
     <div class="chips" id="srcF"></div>
     <div class="chips" id="dayF"></div>
     <div class="chips" id="moreF"></div>
@@ -196,36 +198,50 @@ dialog.wide{max-width:min(760px,94vw)}
   <div class="list" id="list"></div>
 </aside>
 <main>
-  <header class="sbar"><a class="home" href="/">Lucas da Rocha Silva</a><nav aria-label="Seções"><a href="/sobre/">sobre</a><a href="/projetos/" aria-current="page">projetos</a></nav></header>
-  <nav class="crumb" aria-label="Você está em"><a href="/">Início</a><span>›</span><a href="/projetos/">Projetos</a><span>›</span><a href="/projetos/matricula-fau-usp/">Matrícula FAU-USP</a><span>›</span><b>2027.1</b></nav>
-  <div class="mtop"><div><b>Grade 2027.1</b><span>FAU USP · monte a sua grade</span></div><span id="thmM"></span></div>
+  <header class="sbar"><a class="home" href="/">Lucas da Rocha Silva</a><nav aria-label="Seções" data-aria-label-en="Sections"><a href="/sobre/"><span lang="pt">sobre</span><span lang="en">about</span></a><a href="/projetos/" aria-current="page"><span lang="pt">projetos</span><span lang="en">projects</span></a><span class="lng" role="group" aria-label="Idioma" data-aria-label-en="Language"><button type="button" data-setlang="pt" lang="pt-BR">PT</button><button type="button" data-setlang="en" lang="en-US">EN</button></span></nav></header>
+  <nav class="crumb" aria-label="Você está em" data-aria-label-en="You are here"><a href="/"><span lang="pt">Início</span><span lang="en">Home</span></a><span>›</span><a href="/projetos/"><span lang="pt">Projetos</span><span lang="en">Projects</span></a><span>›</span><a href="/projetos/matricula-fau-usp/"><span lang="pt">Matrícula FAU-USP</span><span lang="en">FAU-USP Enrollment</span></a><span>›</span><b>2027.1</b></nav>
+  <div class="mtop"><div><b lang="pt">Grade 2027.1</b><b lang="en">Timetable 2027.1</b><span lang="pt">FAU USP · monte a sua grade</span><span lang="en">FAU USP · build your timetable</span></div><span id="thmM"></span></div>
   <div class="stamp" id="stamp"></div>
   <div class="acts">
     <div class="scn" id="scn"></div>
-    <button class="btn pri" id="yrB" data-i="wand">Montar pelo ano</button>
-    <button class="btn" id="cmpB" data-i="cols">Comparar cenários</button>
-    <button class="btn" id="pbB" data-i="lock">Bloquear horário</button>
-    <button class="btn" id="pdf" data-i="down">Exportar PDF</button>
-    <button class="btn" id="png" data-i="img">Exportar PNG</button>
-    <button class="btn" id="calB" data-i="share">Google Agenda</button>
-    <button class="btn" id="copy" data-i="copy">Copiar grade</button>
-    <button class="btn" id="clear" data-i="trash">Limpar cenário</button>
+    <button class="btn pri" id="yrB" data-i="wand"></button>
+    <button class="btn" id="cmpB" data-i="cols"></button>
+    <button class="btn" id="pbB" data-i="lock"></button>
+    <button class="btn" id="pdf" data-i="down"></button>
+    <button class="btn" id="png" data-i="img"></button>
+    <button class="btn" id="calB" data-i="share"></button>
+    <button class="btn" id="copy" data-i="copy"></button>
+    <button class="btn" id="clear" data-i="trash"></button>
     <div class="legend" id="legend"></div>
   </div>
   <div class="sheet" id="sheet"></div>
   <div class="cmp" id="cmp" hidden></div>
-  <p class="notes">Fontes: alocação da graduação AU (planilha, 1º sem 2027), alocação da graduação em Design (CoC 09/11/2026), quadros da pós AU e Design (atualizados em 19/11/2026). MIP/MOP do Design acontecem quarta e sexta, em um bimestre (1º: 10/mar–5/mai, 2º: 7/mai–25/jun); só há choque entre eles se forem do mesmo bimestre. AUH1301 (optativa de terça) foi cancelada e não aparece. Salas: reservas.fau.usp.br. A escolha fica salva só neste navegador.</p>
-  <p class="notes">Ferramenta feita por aluno, <b>não oficial</b> da USP ou da FAU. Os horários vêm das alocações divulgadas e podem mudar: a matrícula vale pelo que está no Júpiter. <a href="mailto:lucasdrs.arq@gmail.com?subject=Grade%202027.1%20FAU%3A%20erro">Achou um erro? Escreva para mim</a>. Outros semestres e o que é esta ferramenta: <a href="/projetos/matricula-fau-usp/">Matrícula FAU-USP</a>.</p>
+  <p class="notes"><span lang="pt">Fontes: alocação da graduação AU (planilha, 1º sem 2027), alocação da graduação em Design (CoC 09/11/2026), quadros da pós AU e Design (atualizados em 19/11/2026). MIP/MOP do Design acontecem quarta e sexta, em um bimestre (1º: 10/mar–5/mai, 2º: 7/mai–25/jun); só há choque entre eles se forem do mesmo bimestre. AUH1301 (optativa de terça) foi cancelada e não aparece. Salas: reservas.fau.usp.br. A escolha fica salva só neste navegador.</span><span lang="en">Sources: AU undergraduate allocation (spreadsheet, 1st semester 2027), Design undergraduate allocation (CoC, Nov 9, 2026), AU and Design graduate schedules (updated Nov 19, 2026). Design MIP/MOP courses meet on Wednesday and Friday during one two-month term (1st: Mar 10–May 5, 2nd: May 7–Jun 25); they only clash if they are in the same term. AUH1301 (Tuesday elective) was cancelled and is not listed. Rooms: reservas.fau.usp.br. Your choices are saved only in this browser.</span></p>
+  <p class="notes"><span lang="pt">Ferramenta feita por aluno, <b>não oficial</b> da USP ou da FAU. Os horários vêm das alocações divulgadas e podem mudar: a matrícula vale pelo que está no Júpiter. <a href="mailto:lucasdrs.arq@gmail.com?subject=Grade%202027.1%20FAU%3A%20erro">Achou um erro? Escreva para mim</a>. Outros semestres e o que é esta ferramenta: <a href="/projetos/matricula-fau-usp/">Matrícula FAU-USP</a>.</span><span lang="en">Made by a student, <b>not official</b> from USP or FAU. Times come from the published allocations and may change: enrollment follows what is in Júpiter. <a href="mailto:lucasdrs.arq@gmail.com?subject=Grade%202027.1%20FAU%3A%20erro">Found a mistake? Write to me</a>. Other semesters and what this tool is: <a href="/projetos/matricula-fau-usp/">FAU-USP Enrollment</a>.</span></p>
 </main>
 </div>
 <dialog id="dlg"></dialog>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/lang.js"></script>
 <script>
 {
-const SRC={au:{n:'Graduação AU',c:'--au'},pau:{n:'Pós AU',c:'--pau'},dg:{n:'Graduação Design',c:'--dg'},pdg:{n:'Pós Design',c:'--pdg'}};
-const CAT={ob:'Obrigatória',op:'Optativa',mop:'MIP/MOP',pos:'Pós-graduação',tcc:'TCC/TFG'};
-const DAYS=['seg','ter','qua','qui','sex'],DN=['Segunda','Terça','Quarta','Quinta','Sexta'];
-const PER={b1:'1º bim (10/mar–5/mai)',b2:'2º bim (7/mai–25/jun)'};
+// idioma: segue o seletor PT/EN do site (assets/lang.js); LG('português','English')
+const EN=()=>document.documentElement.dataset.lang==='en',LG=(p,e)=>EN()?e:p,LOC=()=>LG('pt-BR','en-US');
+const SRC0={au:['Graduação AU','AU undergraduate','--au'],pau:['Pós AU','AU graduate','--pau'],dg:['Graduação Design','Design undergraduate','--dg'],pdg:['Pós Design','Design graduate','--pdg']};
+const SRC={};for(const[k,v]of Object.entries(SRC0))Object.defineProperty(SRC,k,{enumerable:true,get:()=>({n:LG(v[0],v[1]),c:v[2]})});
+const CAT0={ob:['Obrigatória','Required'],op:['Optativa','Elective'],mop:['MIP/MOP','MIP/MOP'],pos:['Pós-graduação','Graduate'],tcc:['TCC/TFG','Thesis (TCC/TFG)']};
+const CAT={};for(const[k,v]of Object.entries(CAT0))Object.defineProperty(CAT,k,{enumerable:true,get:()=>LG(v[0],v[1])});
+const DAYS=['seg','ter','qua','qui','sex'],DN0=['Segunda','Terça','Quarta','Quinta','Sexta'],DN1=['Monday','Tuesday','Wednesday','Thursday','Friday'],DD1=['Mon','Tue','Wed','Thu','Fri'];
+const DN=new Proxy(DN0,{get:(t,k)=>EN()&&k in DN1&&typeof DN1[k]!=='function'?DN1[k]:t[k]});
+const DAYD=i=>EN()?DD1[i]:DAYS[i];
+const PER0={b1:['1º bim (10/mar–5/mai)','1st term (Mar 10–May 5)'],b2:['2º bim (7/mai–25/jun)','2nd term (May 7–Jun 25)']};
+const PER={};for(const[k,v]of Object.entries(PER0))Object.defineProperty(PER,k,{enumerable:true,get:()=>LG(v[0],v[1])});
+// textos dos dados (ano, sala, turma, notas) só mudam na exibição
+const anoTxt=a=>!EN()||!a?a:a.replace(/^(\d)º ano$/,'Year $1').replace(/^(\d)º\/(\d)º ano$/,'Years $1/$2').replace(/^(\d)º ao (\d)º$/,'Years $1–$2').replace(/^(\d+)º sem$/,'Semester $1');
+const roomTxt=r=>!EN()?r:r==='Remota'?'Remote':r==='Remota*'?'Remote*':r==='a definir'?'TBD':r;
+const startTxt=s=>EN()?String(s).replace(' a ',' to '):s;
+const NOTE_EN={AUP0608:'Sections vary by day: 2 on Mon, 9 on Tue (groups GDPR, GDPL, GDDI, GDPV, GDPA), 2 on Thu, 3 on Fri.',AUP0197:'Time corrected from Júpiter: Monday 2–6 pm (the spreadsheet said Tuesday morning).',AUP0563:'Time corrected from Júpiter: Thursday 8 am–12 pm only (the spreadsheet also listed it on Wednesday).',AEU5019:'Intensive: only from 03/02 to 06/04 (dd/mm).',AUT5847:'Will have 3 practical lab sessions (bench and field) packed into two consecutive days.'};
+const noteTxt=c=>EN()&&NOTE_EN[c.code]?NOTE_EN[c.code]:c.note;
 // turma: [label, prof, slots "seg 8-12|ter 14-18", room, vagas, per]
 const C=[];
 const add=(code,name,src,cat,ano,turmas,x={})=>C.push({code,name,src,cat,ano,turmas:turmas.map(t=>({l:t[0],p:t[1],sl:t[2],room:t[3]||'',v:t[4]||'',per:t[5]||''})),...x});
@@ -360,12 +376,12 @@ add('1610044','Trabalho de Conclusão de Curso II','dg','tcc','5º ano',[['1','L
 
 // ---------- helpers ----------
 const tm=s=>{const[h,m]=s.split(':');return(+h)*60+(+m||0)};
-const fm=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):'h');
+const fm=m=>EN()?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):'h');
 C.forEach((c,i)=>{c.i=i;c.turmas.forEach(t=>{t.s=t.sl.split('|').map(x=>{const[d,r]=x.trim().split(' ');const[a,b]=r.split('-');return{d:DAYS.indexOf(d),a:tm(a),b:tm(b)}})});c.days=[...new Set(c.turmas.flatMap(t=>t.s.map(s=>s.d)))];c.hay=(c.code+' '+c.name+' '+c.turmas.map(t=>t.p).join(' ')).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()});
 const byCode=Object.fromEntries(C.map(c=>[c.code,c]));
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const slotTxt=t=>t.s.map(s=>DAYS[s.d]+' '+fm(s.a)+'–'+fm(s.b)).join(' · ');
-const tl=l=>/^\d+$/.test(l)?'T'+l:l;
+const slotTxt=t=>t.s.map(s=>DAYD(s.d)+' '+fm(s.a)+'–'+fm(s.b)).join(' · ');
+const tl=l=>/^\d+$/.test(l)?LG('T','S')+l:EN()?(l==='Todas'?'All':l==='única'?'single':l==='qua'?'Wed':l==='qui'?'Thu':l):l;
 const hrs=t=>t.s.reduce((a,s)=>a+(s.b-s.a),0)/60;
 const perOv=(p,q)=>!p||!q||p===q;
 const clash=(t,u)=>perOv(t.per,u.per)&&t.s.some(s=>u.s.some(v=>s.d===v.d&&s.a<v.b&&v.a<s.b));
@@ -380,23 +396,26 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const sel=(k=st.cur)=>st.sc[k];
 const chosen=(k=st.cur)=>Object.entries(sel(k)).filter(([c])=>byCode[c]).map(([c,ti])=>({c:byCode[c],t:byCode[c].turmas[ti]||byCode[c].turmas[0]}));
 // personal blocks behave like courses on the sheet and in clash checks
-const pblocks=(k=st.cur)=>st.pb[k].map(p=>({c:{code:'pb-'+p.id,name:p.label||'Horário pessoal',src:'pb'},t:{s:p.d.map(d=>({d,a:p.a,b:p.b})),per:'',p:'',room:'',l:''},pb:p}));
+const pblocks=(k=st.cur)=>st.pb[k].map(p=>({c:{code:'pb-'+p.id,name:p.label||LG('Horário pessoal','Personal time'),src:'pb'},t:{s:p.d.map(d=>({d,a:p.a,b:p.b})),per:'',p:'',room:'',l:''},pb:p}));
 const busyAll=(k=st.cur)=>[...chosen(k),...pblocks(k)];
 const COL=s=>s==='pb'?'--pb':SRC[s].c;
-const nameOf=x=>x.pb?(x.pb.label||'Horário pessoal'):x.c.code;
+const nameOf=x=>x.pb?(x.pb.label||LG('Horário pessoal','Personal time')):x.c.code;
 const F={q:'',src:new Set(),day:new Set(),cat:'',free:false,mine:false,fit:null};
 let open=null,preview=null,cmp=false;
 const NOEM=new Set(['AUT5818']);// not published on Janus (checked 07/12/2026)
-const ementa=c=>NOEM.has(c.code)?null:c.cat==='pos'?{u:'https://uspdigital.usp.br/janus/Disciplina?sgldis='+encodeURIComponent(c.code),t:'Ementa no Janus'}:{u:'https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis='+encodeURIComponent(c.code),t:'Ementa no Júpiter'};
-const emHTML=c=>{const em=ementa(c);return em?`<a class="lnk" href="${esc(em.u)}" target="_blank" rel="noopener">${esc(em.t)} ↗</a>`:'<span class="lnk off">Ementa ainda não publicada no Janus</span>'};
+const ementa=c=>NOEM.has(c.code)?null:c.cat==='pos'?{u:'https://uspdigital.usp.br/janus/Disciplina?sgldis='+encodeURIComponent(c.code),t:LG('Ementa no Janus','Syllabus on Janus')}:{u:'https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis='+encodeURIComponent(c.code),t:LG('Ementa no Júpiter','Syllabus on Júpiter')};
+const emHTML=c=>{const em=ementa(c);return em?`<a class="lnk" href="${esc(em.u)}" target="_blank" rel="noopener">${esc(em.t)} ↗</a>`:'<span class="lnk off">'+LG('Ementa ainda não publicada no Janus','Syllabus not yet published on Janus')+'</span>'};
 const fits=(c,f)=>{const ch=busyAll().filter(x=>x.c!==c);return c.turmas.some(t=>t.s.some(s=>s.d===f.d)&&t.s.every(s=>s.d!==f.d||(s.a>=f.a&&s.b<=f.b))&&!ch.some(x=>clash(t,x.t)))};
 
 // ---------- filters UI ----------
 const $=id=>document.getElementById(id);
-$('srcF').innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="chip" data-src="${k}" aria-pressed="false"><span class="dot" style="background:var(${v.c})"></span>${v.n}</button>`).join('');
-$('dayF').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-day="${i}" aria-pressed="false">${DN[i]}</button>`).join('');
-$('moreF').innerHTML=`<button class="chip" data-f="ob" aria-pressed="false">Só obrigatórias</button><button class="chip" data-f="op" aria-pressed="false">Só optativas</button><button class="chip" data-f="free" aria-pressed="false">Sem choque</button><button class="chip" data-f="mine" aria-pressed="false">Escolhidas</button>`;
-$('legend').innerHTML=Object.values(SRC).map(v=>`<span><span class="dot" style="background:var(${v.c})"></span>${v.n}</span>`).join('')+`<span><span class="dot" style="background:var(--pb)"></span>Pessoal</span><span><span class="dot" style="background:var(--bad)"></span>Choque</span>`;
+function drawFilters(){
+$('srcF').innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="chip" data-src="${k}" aria-pressed="${F.src.has(k)}"><span class="dot" style="background:var(${v.c})"></span>${v.n}</button>`).join('');
+$('dayF').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-day="${i}" aria-pressed="${F.day.has(i)}">${DN[i]}</button>`).join('');
+$('moreF').innerHTML=`<button class="chip" data-f="ob" aria-pressed="${F.cat==='ob'}">${LG('Só obrigatórias','Required only')}</button><button class="chip" data-f="op" aria-pressed="${F.cat==='op'}">${LG('Só optativas','Electives only')}</button><button class="chip" data-f="free" aria-pressed="${F.free}">${LG('Sem choque','No clash')}</button><button class="chip" data-f="mine" aria-pressed="${F.mine}">${LG('Escolhidas','Chosen')}</button>`;
+$('legend').innerHTML=Object.values(SRC).map(v=>`<span><span class="dot" style="background:var(${v.c})"></span>${v.n}</span>`).join('')+`<span><span class="dot" style="background:var(--pb)"></span>${LG('Pessoal','Personal')}</span><span><span class="dot" style="background:var(--bad)"></span>${LG('Choque','Clash')}</span>`;
+}
+drawFilters();
 document.querySelector('aside').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   if(b.id==='fitX'){F.fit=null;render();return}
@@ -414,37 +433,37 @@ function renderList(){
   const S=sel();
   const rows=C.filter(c=>(!F.q||c.hay.includes(F.q))&&(!F.src.size||F.src.has(c.src))&&(!F.day.size||c.days.some(d=>F.day.has(d)))&&(!F.cat||(F.cat==='ob'?c.cat==='ob'||c.cat==='tcc':c.cat==='op'||c.cat==='mop'||c.cat==='pos'))&&(!F.mine||c.code in S)&&(!F.fit||(!(c.code in S)&&fits(c,F.fit))));
   const out=[];
-  $('fitF').innerHTML=F.fit?`<button class="chip" id="fitX" aria-pressed="true">Cabe em ${esc(DN[F.fit.d])}, ${esc(fm(F.fit.a))}–${esc(fm(F.fit.b))} <span aria-hidden="true">✕</span></button>`:'';
+  $('fitF').innerHTML=F.fit?`<button class="chip" id="fitX" aria-pressed="true">${LG('Cabe em','Fits')} ${esc(DN[F.fit.d])}, ${esc(fm(F.fit.a))}–${esc(fm(F.fit.b))} <span aria-hidden="true">✕</span></button>`:'';
   for(const c of rows){
     const on=c.code in S,stt=on?null:status(c);
     if(F.free&&!on&&stt.all)continue;
     const t0=on?c.turmas[S[c.code]]||c.turmas[0]:c.turmas[0];
     const sameTime=c.turmas.every(t=>t.sl===t0.sl&&t.per===t0.per);
-    let tags=`<span class="tag">${esc(CAT[c.cat])}${c.ano?' · '+esc(c.ano):''}</span>`;
-    if(c.remote)tags+='<span class="tag">Remota</span>';
-    if(c.turmas.length>1)tags+=`<span class="tag">${c.turmas.length} turmas</span>`;
-    if(on)tags+='<span class="tag ok">Na grade</span>';
-    else if(stt.all)tags+=`<span class="tag x">Choca com ${esc([...new Set(stt.bad.flat())].join(', '))}</span>`;
-    else if(stt.some)tags+='<span class="tag x">Algumas turmas chocam</span>';
+    let tags=`<span class="tag">${esc(CAT[c.cat])}${c.ano?' · '+esc(anoTxt(c.ano)):''}</span>`;
+    if(c.remote)tags+=`<span class="tag">${LG('Remota','Remote')}</span>`;
+    if(c.turmas.length>1)tags+=`<span class="tag">${c.turmas.length} ${LG('turmas','sections')}</span>`;
+    if(on)tags+=`<span class="tag ok">${LG('Na grade','In timetable')}</span>`;
+    else if(stt.all)tags+=`<span class="tag x">${LG('Choca com','Clashes with')} ${esc([...new Set(stt.bad.flat())].join(', '))}</span>`;
+    else if(stt.some)tags+=`<span class="tag x">${LG('Algumas turmas chocam','Some sections clash')}</span>`;
     let tur='';
     if(open===c.code){
-      tur=emHTML(c)+'<div class="tur">'+c.turmas.map((t,ti)=>{const b=stt?stt.bad[ti]:[];return`<button class="tb${on&&S[c.code]===ti?' sel':''}${b&&b.length?' cl':''}" data-ti="${ti}"><span>${c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(t.p)}</span><small>${esc(slotTxt(t))}${t.per?' · '+esc(PER[t.per].split(' (')[0]):''}</small></button>`}).join('')+(on?'<button class="tb cl" data-rm="1"><span>Tirar da grade</span></button>':'')+'</div>';
+      tur=emHTML(c)+'<div class="tur">'+c.turmas.map((t,ti)=>{const b=stt?stt.bad[ti]:[];return`<button class="tb${on&&S[c.code]===ti?' sel':''}${b&&b.length?' cl':''}" data-ti="${ti}"><span>${c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(t.p)}</span><small>${esc(slotTxt(t))}${t.per?' · '+esc(PER[t.per].split(' (')[0]):''}</small></button>`}).join('')+(on?`<button class="tb cl" data-rm="1"><span>${LG('Tirar da grade','Remove from timetable')}</span></button>`:'')+'</div>';
     }
     out.push(`<div class="it${on?' on':''}" data-code="${esc(c.code)}" style="--c:var(${SRC[c.src].c})" tabindex="0" role="button" aria-expanded="${open===c.code}">
       <div class="cd">${esc(c.code)}</div><div class="nm">${esc(c.name)}</div><div class="pf">${esc([...new Set(c.turmas.map(t=>t.p))].join(' · '))}</div>
-      <div class="meta"><span>${sameTime?esc(slotTxt(t0)):'Vários horários'}</span>${t0.per?'<span>'+esc(PER[t0.per])+'</span>':''}${c.start?'<span>Início '+esc(c.start)+'</span>':''}</div>
+      <div class="meta"><span>${sameTime?esc(slotTxt(t0)):LG('Vários horários','Several times')}</span>${t0.per?'<span>'+esc(PER[t0.per])+'</span>':''}${c.start?'<span>'+LG('Início ','Starts ')+esc(startTxt(c.start))+'</span>':''}</div>
       <div class="meta" style="margin-top:4px">${tags}</div>${tur}</div>`);
   }
-  $('list').innerHTML=out.join('')||'<p class="count" style="padding:16px">Nenhuma disciplina com esses filtros.</p>';
-  $('count').textContent=`${out.length} de ${C.length} disciplinas`;
+  $('list').innerHTML=out.join('')||`<p class="count" style="padding:16px">${LG('Nenhuma disciplina com esses filtros.','No courses match these filters.')}</p>`;
+  $('count').textContent=LG(`${out.length} de ${C.length} disciplinas`,`${out.length} of ${C.length} courses`);
 }
 const L=$('list');
 L.addEventListener('click',e=>{
   if(e.target.closest('a'))return;
   const it=e.target.closest('.it');if(!it)return;const c=byCode[it.dataset.code];
   const tb=e.target.closest('.tb');
-  if(tb){if(tb.dataset.rm)delete sel()[c.code];else{sel()[c.code]=+tb.dataset.ti;F.fit=null;toast(c.code+' na grade')}save();preview=null;render();return}
-  if(c.turmas.length===1&&!(c.code in sel())){sel()[c.code]=0;F.fit=null;save();toast(c.code+' na grade');open=null;preview=null;render();return}
+  if(tb){if(tb.dataset.rm)delete sel()[c.code];else{sel()[c.code]=+tb.dataset.ti;F.fit=null;toast(c.code+LG(' na grade',' added'))}save();preview=null;render();return}
+  if(c.turmas.length===1&&!(c.code in sel())){sel()[c.code]=0;F.fit=null;save();toast(c.code+LG(' na grade',' added'));open=null;preview=null;render();return}
   open=open===c.code?null:c.code;renderList();
 });
 L.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();e.target.click()}});
@@ -465,7 +484,7 @@ function layout(k=st.cur){
   return items;
 }
 const stats=(k=st.cur)=>{const ch=chosen(k),items=layout(k);return{n:ch.length,tot:ch.reduce((a,x)=>a+hrs(x.t),0),busy:new Set(items.filter(x=>!x.pb).map(x=>x.s.d)).size,nc:new Set(items.filter(x=>x.cf&&!x.pb).map(x=>x.c.code)).size,items}};
-const num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const num=v=>v.toLocaleString(LOC(),{maximumFractionDigits:1});
 function hpx(){return innerWidth<600?40:46}
 // "Ana Maria da Silva, com João Souza" -> "Ana Silva · João Souza"
 const profShort=p=>String(p).split(/\s*(?:,|;|\/|\be\b|\bcom\b)\s*/).map(n=>n.trim()).filter(n=>n.length>1).map(n=>{const w=n.split(/\s+/).filter(x=>!/^(da|de|do|das|dos|e)$/i.test(x));return w.length>2?w[0]+' '+w[w.length-1]:w.join(' ')}).join(' · ');
@@ -478,25 +497,25 @@ function sheetHTML(k,h,mini){
     html+=items.filter(x=>x.s.d===d).map(x=>{const top=(x.s.a/60-H0)*h,ht=(x.s.b-x.s.a)/60*h,w=100/x.n;
       const pos=`style="--c:var(${COL(x.c.src)});top:${top+1}px;height:${ht-2}px;left:calc(${x.k*w}% + 2px);width:calc(${w}% - 4px)"`;
       const cls='blk'+(x.cf?' cf':'')+(x.pb?' pbk':'');
-      if(mini)return`<div class="${cls}" ${pos}><b>${esc(x.pb?'Pessoal':x.c.code)}</b></div>`;
-      if(x.pb)return`<div class="${cls}" data-pb="${esc(x.pb.id)}" title="${esc(x.c.name)}" ${pos}><b>Pessoal</b>${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}</i></div>`;
-      return`<div class="${cls}" data-code="${esc(x.c.code)}" title="${esc(x.c.code+' – '+x.c.name)}" ${pos}><b>${esc(x.c.code)}${x.t.per?' · '+(x.t.per==='b1'?'1ºB':'2ºB'):''}</b>${x.t.p?`<u title="${esc(x.t.p)}">${esc(profShort(x.t.p))}</u>`:''}${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}${x.t.room?' · '+esc(x.t.room):''}</i></div>`}).join('');
+      if(mini)return`<div class="${cls}" ${pos}><b>${esc(x.pb?LG('Pessoal','Personal'):x.c.code)}</b></div>`;
+      if(x.pb)return`<div class="${cls}" data-pb="${esc(x.pb.id)}" title="${esc(x.c.name)}" ${pos}><b>${LG('Pessoal','Personal')}</b>${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}</i></div>`;
+      return`<div class="${cls}" data-code="${esc(x.c.code)}" title="${esc(x.c.code+' – '+x.c.name)}" ${pos}><b>${esc(x.c.code)}${x.t.per?' · '+(x.t.per==='b1'?LG('1ºB','T1'):LG('2ºB','T2')):''}</b>${x.t.p?`<u title="${esc(x.t.p)}">${esc(profShort(x.t.p))}</u>`:''}${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}${x.t.room?' · '+esc(roomTxt(x.t.room)):''}</i></div>`}).join('');
     html+='</div>';
   }
   return{html,items};
 }
 function drawSheet(){
   const sh=$('sheet'),cp=$('cmp');
-  sh.hidden=cmp;cp.hidden=!cmp;setBtn($('cmpB'),cmp?'back':'cols',cmp?'Voltar à grade':'Comparar cenários');
+  sh.hidden=cmp;cp.hidden=!cmp;setBtn($('cmpB'),cmp?'back':'cols',cmp?LG('Voltar à grade','Back to timetable'):LG('Comparar cenários','Compare scenarios'));
   if(cmp){
     cp.innerHTML=Object.keys(st.sc).map(k=>{const s=stats(k),g=sheetHTML(k,15,true);
-      return`<button class="card${k===st.cur?' cur':''}" data-k="${k}" aria-label="Abrir cenário ${k}"><span class="ch"><b>Cenário ${k}</b><span>${s.n} disc. · ${num(s.tot)} créditos · ${s.busy} dias${s.nc?` · <em>${s.nc} em choque</em>`:''}</span></span><span class="sheet mini" style="--h:15px">${g.html}</span></button>`}).join('');
+      return`<button class="card${k===st.cur?' cur':''}" data-k="${k}" aria-label="${LG('Abrir cenário','Open scenario')} ${k}"><span class="ch"><b>${LG('Cenário','Scenario')} ${k}</b><span>${s.n} ${LG('disc.','courses')} · ${num(s.tot)} ${LG('créditos','credits')} · ${s.busy} ${LG('dias','days')}${s.nc?` · <em>${s.nc} ${LG('em choque','clashing')}</em>`:''}</span></span><span class="sheet mini" style="--h:15px">${g.html}</span></button>`}).join('');
     return;
   }
   const h=hpx();sh.style.setProperty('--h',h+'px');
   const g=sheetHTML(st.cur,h,false);sh.innerHTML=g.html;
   if(F.fit){const col=sh.querySelector(`.col[data-d="${F.fit.d}"]`);col&&col.insertAdjacentHTML('afterbegin',`<div class="fitband" style="top:${(F.fit.a/60-H0)*h}px;height:${(F.fit.b-F.fit.a)/60*h}px"></div>`)}
-  if(!g.items.length)sh.querySelector('.col[data-d="2"]').insertAdjacentHTML('beforeend','<div class="empty" style="inset:35% -120%">Grade vazia. Escolha disciplinas na lista ou clique num horário.</div>');
+  if(!g.items.length)sh.querySelector('.col[data-d="2"]').insertAdjacentHTML('beforeend',`<div class="empty" style="inset:35% -120%">${LG('Grade vazia. Escolha disciplinas na lista ou clique num horário.','Empty timetable. Pick courses from the list or click a time slot.')}</div>`);
   drawGhost();
 }
 function drawGhost(){
@@ -515,7 +534,7 @@ $('sheet').addEventListener('click',e=>{
   const a=Math.max(H0*60,...iv.filter(s=>s.b<=m).map(s=>s.b)),bb=Math.min(H1*60,...iv.filter(s=>s.a>=m).map(s=>s.a));
   if(F.fit&&F.fit.d===d&&F.fit.a===a&&F.fit.b===bb)F.fit=null;else F.fit={d,a,b:bb};
   open=null;render();
-  if(F.fit){toast(`Mostrando o que cabe em ${DN[d]}, ${fm(a)}–${fm(bb)}`);if(innerWidth<=820)$('count').scrollIntoView({behavior:'smooth'})}
+  if(F.fit){toast(LG(`Mostrando o que cabe em ${DN[d]}, ${fm(a)}–${fm(bb)}`,`Showing what fits on ${DN[d]}, ${fm(a)}–${fm(bb)}`));if(innerWidth<=820)$('count').scrollIntoView({behavior:'smooth'})}
 });
 $('cmp').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;st.cur=b.dataset.k;cmp=false;save();render()});
 $('cmpB').addEventListener('click',()=>{cmp=!cmp;preview=null;drawSheet()});
@@ -523,27 +542,27 @@ $('cmpB').addEventListener('click',()=>{cmp=!cmp;preview=null;drawSheet()});
 // ---------- stamp & scenarios ----------
 function drawStamp(){
   const s=stats();
-  $('stamp').innerHTML=`<div><span>Cenário</span><b>${st.cur}</b></div><div><span>Disciplinas</span><b>${s.n}</b></div><div><span>Créditos</span><b>${num(s.tot)}</b></div><div><span>Dias ocupados</span><b>${s.busy} de 5</b></div><div class="${s.nc?'bad':''}"><span>Em choque</span><b>${s.nc}</b></div>`;
-  $('scn').innerHTML=Object.keys(st.sc).map(k=>`<button aria-pressed="${k===st.cur}" data-k="${k}" aria-label="Cenário ${k}">${k}</button>`).join('');
+  $('stamp').innerHTML=`<div><span>${LG('Cenário','Scenario')}</span><b>${st.cur}</b></div><div><span>${LG('Disciplinas','Courses')}</span><b>${s.n}</b></div><div><span>${LG('Créditos','Credits')}</span><b>${num(s.tot)}</b></div><div><span>${LG('Dias ocupados','Busy days')}</span><b>${s.busy} ${LG('de','of')} 5</b></div><div class="${s.nc?'bad':''}"><span>${LG('Em choque','Clashing')}</span><b>${s.nc}</b></div>`;
+  $('scn').innerHTML=Object.keys(st.sc).map(k=>`<button aria-pressed="${k===st.cur}" data-k="${k}" aria-label="${LG('Cenário','Scenario')} ${k}">${k}</button>`).join('');
 }
 $('scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cur=b.dataset.k;cmp=false;F.fit=null;save();render()});
-function doClear(){st.sc[st.cur]={};st.pb[st.cur]=[];F.fit=null;save();render();toast('Cenário '+st.cur+' limpo')}
+function doClear(){st.sc[st.cur]={};st.pb[st.cur]=[];F.fit=null;save();render();toast(LG('Cenário '+st.cur+' limpo','Scenario '+st.cur+' cleared'))}
 $('clear').addEventListener('click',()=>{
   const nd=Object.keys(sel()).length,np=(st.pb[st.cur]||[]).length;
-  if(!nd&&!np){toast('O cenário '+st.cur+' já está vazio');return}
+  if(!nd&&!np){toast(LG('O cenário '+st.cur+' já está vazio','Scenario '+st.cur+' is already empty'));return}
   if(nd+np<2){doClear();return}
-  const parts=[nd?nd+' disciplina'+(nd>1?'s':''):'',np?np+' bloqueio'+(np>1?'s':'')+' de horário':''].filter(Boolean).join(' e ');
-  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Limpar o cenário ${st.cur}?</h2>
-  <p class="dtx">Isso tira ${esc(parts)} da grade. Não dá para desfazer. Os outros cenários continuam como estão.</p>
-  <div class="drow"><button type="button" class="btn" id="clc">Cancelar</button><button type="button" class="btn rm" id="clok">${icon('trash')}<span>Limpar tudo</span></button></div>`;
+  const parts=[nd?nd+LG(' disciplina',' course')+(nd>1?'s':''):'',np?np+LG(' bloqueio'+(np>1?'s':'')+' de horário',' blocked time'+(np>1?'s':'')):''].filter(Boolean).join(LG(' e ',' and '));
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">${LG('Cenário','Scenario')} ${st.cur}</div><h2>${LG(`Limpar o cenário ${st.cur}?`,`Clear scenario ${st.cur}?`)}</h2>
+  <p class="dtx">${LG(`Isso tira ${esc(parts)} da grade. Não dá para desfazer. Os outros cenários continuam como estão.`,`This removes ${esc(parts)} from the timetable. It can’t be undone. The other scenarios stay as they are.`)}</p>
+  <div class="drow"><button type="button" class="btn" id="clc">${LG('Cancelar','Cancel')}</button><button type="button" class="btn rm" id="clok">${icon('trash')}<span>${LG('Limpar tudo','Clear all')}</span></button></div>`;
   dlg.showModal();$('clc').focus();
   $('clc').onclick=()=>dlg.close();
   $('clok').onclick=()=>{dlg.close();doClear()};
 });
 $('copy').addEventListener('click',async()=>{
   const ch=chosen().sort((a,b)=>a.t.s[0].d-b.t.s[0].d||a.t.s[0].a-b.t.s[0].a);
-  const txt=`Grade 2027.1 · cenário ${st.cur}\n`+ch.map(x=>`${x.c.code} ${x.c.name}${x.c.turmas.length>1?' ('+tl(x.t.l)+')':''} · ${slotTxt(x.t)}${x.t.per?' · '+PER[x.t.per]:''} · ${x.t.p}`).join('\n');
-  try{await navigator.clipboard.writeText(txt);toast('Grade copiada')}catch(e){toast('Não foi possível copiar')}
+  const txt=LG(`Grade 2027.1 · cenário ${st.cur}\n`,`Timetable 2027.1 · scenario ${st.cur}\n`)+ch.map(x=>`${x.c.code} ${x.c.name}${x.c.turmas.length>1?' ('+tl(x.t.l)+')':''} · ${slotTxt(x.t)}${x.t.per?' · '+PER[x.t.per]:''} · ${x.t.p}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast(LG('Grade copiada','Timetable copied'))}catch(e){toast(LG('Não foi possível copiar','Could not copy'))}
 });
 
 // ---------- dialogs ----------
@@ -552,11 +571,11 @@ function showDlg(c){
   const ti=sel()[c.code]??0,t=c.turmas[ti];
   const others=busyAll().filter(x=>x.c!==c&&clash(t,x.t)).map(nameOf);
   dlg.innerHTML=`<div style="color:var(${SRC[c.src].c});font-weight:700;font-size:13px">${esc(c.code)} · ${esc(SRC[c.src].n)} · ${esc(CAT[c.cat])}</div><h2>${esc(c.name)}</h2>
-  ${c.turmas.length>1?`<label for="dsel" style="font-size:13px;color:var(--mut)">Turma</label><select id="dsel">${c.turmas.map((u,i)=>`<option value="${i}"${i===ti?' selected':''}>${esc(tl(u.l))} · ${esc(u.p.slice(0,40))} · ${esc(slotTxt(u))}</option>`).join('')}</select>`:''}
-  <dl><dt>Horário</dt><dd>${esc(slotTxt(t))}</dd>${t.per?`<dt>Período</dt><dd>${esc(PER[t.per])}</dd>`:''}${c.start?`<dt>Início</dt><dd>${esc(c.start)}</dd>`:''}<dt>Docente</dt><dd>${esc(t.p)}</dd>${t.room?`<dt>Local</dt><dd>${esc(t.room)}</dd>`:''}${t.v?`<dt>Vagas</dt><dd>${esc(t.v)}</dd>`:''}${c.ano?`<dt>Ano</dt><dd>${esc(c.ano)}</dd>`:''}<dt>Créditos</dt><dd>${num(hrs(t))}</dd>${others.length?`<dt style="color:var(--bad)">Choque</dt><dd style="color:var(--bad)">${esc(others.join(', '))}</dd>`:''}</dl>
-  ${c.note?`<p style="font-size:13px;color:var(--mut);margin:0 0 8px">${esc(c.note)}</p>`:''}
+  ${c.turmas.length>1?`<label for="dsel" style="font-size:13px;color:var(--mut)">${LG('Turma','Section')}</label><select id="dsel">${c.turmas.map((u,i)=>`<option value="${i}"${i===ti?' selected':''}>${esc(tl(u.l))} · ${esc(u.p.slice(0,40))} · ${esc(slotTxt(u))}</option>`).join('')}</select>`:''}
+  <dl><dt>${LG('Horário','Time')}</dt><dd>${esc(slotTxt(t))}</dd>${t.per?`<dt>${LG('Período','Term')}</dt><dd>${esc(PER[t.per])}</dd>`:''}${c.start?`<dt>${LG('Início','Starts')}</dt><dd>${esc(startTxt(c.start))}</dd>`:''}<dt>${LG('Docente','Instructor')}</dt><dd>${esc(t.p)}</dd>${t.room?`<dt>${LG('Local','Room')}</dt><dd>${esc(roomTxt(t.room))}</dd>`:''}${t.v?`<dt>${LG('Vagas','Seats')}</dt><dd>${esc(t.v)}</dd>`:''}${c.ano?`<dt>${LG('Ano','Year')}</dt><dd>${esc(anoTxt(c.ano))}</dd>`:''}<dt>${LG('Créditos','Credits')}</dt><dd>${num(hrs(t))}</dd>${others.length?`<dt style="color:var(--bad)">${LG('Choque','Clash')}</dt><dd style="color:var(--bad)">${esc(others.join(', '))}</dd>`:''}</dl>
+  ${c.note?`<p style="font-size:13px;color:var(--mut);margin:0 0 8px">${esc(noteTxt(c))}</p>`:''}
   ${emHTML(c)}
-  <div class="drow"><button class="btn rm" id="drm">${icon('x')}<span>Tirar da grade</span></button><button class="btn" id="dok">Fechar</button></div>`;
+  <div class="drow"><button class="btn rm" id="drm">${icon('x')}<span>${LG('Tirar da grade','Remove from timetable')}</span></button><button class="btn" id="dok">${LG('Fechar','Close')}</button></div>`;
   dlg.showModal();
   const s=$('dsel');if(s)s.onchange=()=>{sel()[c.code]=+s.value;save();render();showDlg(c)};
   $('drm').onclick=()=>{delete sel()[c.code];save();dlg.close();render()};
@@ -565,21 +584,21 @@ function showDlg(c){
 const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function pbDlg(p){
   const isNew=!p;p=p||{id:Date.now().toString(36),label:'',d:F.fit?[F.fit.d]:[],a:F.fit?F.fit.a:8*60,b:F.fit?F.fit.b:12*60};
-  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Horário pessoal · cenário ${st.cur}</div><h2>${isNew?'Bloquear horário':'Editar horário bloqueado'}</h2>
-  <form id="pbf" class="frm"><label for="pbl">Nome</label><input id="pbl" maxlength="40" placeholder="Trabalho, estágio, monitoria…" value="${esc(p.label)}">
-  <fieldset><legend>Dias</legend><div class="days">${DN.map((n,i)=>`<label><input type="checkbox" id="pbd${i}" value="${i}"${p.d.includes(i)?' checked':''}>${n.slice(0,3)}</label>`).join('')}</div></fieldset>
-  <div class="two"><div><label for="pba">Das</label><input id="pba" type="time" step="600" value="${hhmm(p.a)}"></div><div><label for="pbb">Até</label><input id="pbb" type="time" step="600" value="${hhmm(p.b)}"></div></div>
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">${LG('Horário pessoal · cenário','Personal time · scenario')} ${st.cur}</div><h2>${isNew?LG('Bloquear horário','Block time'):LG('Editar horário bloqueado','Edit blocked time')}</h2>
+  <form id="pbf" class="frm"><label for="pbl">${LG('Nome','Name')}</label><input id="pbl" maxlength="40" placeholder="${LG('Trabalho, estágio, monitoria…','Work, internship, TA job…')}" value="${esc(p.label)}">
+  <fieldset><legend>${LG('Dias','Days')}</legend><div class="days">${DAYS.map((_,i)=>`<label><input type="checkbox" id="pbd${i}" value="${i}"${p.d.includes(i)?' checked':''}>${DN[i].slice(0,3)}</label>`).join('')}</div></fieldset>
+  <div class="two"><div><label for="pba">${LG('Das','From')}</label><input id="pba" type="time" step="600" value="${hhmm(p.a)}"></div><div><label for="pbb">${LG('Até','To')}</label><input id="pbb" type="time" step="600" value="${hhmm(p.b)}"></div></div>
   <p id="pberr" class="err" hidden></p>
-  <div class="drow">${isNew?'':'<button type="button" class="btn rm" id="pbdel">Excluir</button>'}<button type="button" class="btn" id="pbc">Cancelar</button><button class="btn pri" id="pbs">Salvar</button></div></form>`;
+  <div class="drow">${isNew?'':`<button type="button" class="btn rm" id="pbdel">${LG('Excluir','Delete')}</button>`}<button type="button" class="btn" id="pbc">${LG('Cancelar','Cancel')}</button><button class="btn pri" id="pbs">${LG('Salvar','Save')}</button></div></form>`;
   dlg.showModal();
   $('pbc').onclick=()=>dlg.close();
   if(!isNew)$('pbdel').onclick=()=>{st.pb[st.cur]=st.pb[st.cur].filter(x=>x.id!==p.id);save();dlg.close();render()};
   $('pbf').onsubmit=e=>{e.preventDefault();
-    const d=DN.map((_,i)=>i).filter(i=>$('pbd'+i).checked),a=tm($('pba').value||'0'),b=tm($('pbb').value||'0'),er=$('pberr');
-    if(!d.length){er.textContent='Marque pelo menos um dia.';er.hidden=false;return}
-    if(!(b>a)){er.textContent='O horário final precisa ser depois do inicial.';er.hidden=false;return}
+    const d=DAYS.map((_,i)=>i).filter(i=>$('pbd'+i).checked),a=tm($('pba').value||'0'),b=tm($('pbb').value||'0'),er=$('pberr');
+    if(!d.length){er.textContent=LG('Marque pelo menos um dia.','Pick at least one day.');er.hidden=false;return}
+    if(!(b>a)){er.textContent=LG('O horário final precisa ser depois do inicial.','The end time must be after the start time.');er.hidden=false;return}
     const np={id:p.id,label:$('pbl').value.trim(),d,a:Math.max(a,H0*60),b:Math.min(b,H1*60)};
-    st.pb[st.cur]=[...st.pb[st.cur].filter(x=>x.id!==p.id),np];F.fit=null;save();dlg.close();render();toast('Horário bloqueado');
+    st.pb[st.cur]=[...st.pb[st.cur].filter(x=>x.id!==p.id),np];F.fit=null;save();dlg.close();render();toast(LG('Horário bloqueado','Time blocked'));
   };
 }
 $('pbB').addEventListener('click',()=>pbDlg(null));
@@ -601,40 +620,40 @@ function span(c,t,ga,gb){
 }
 function buildIcs(ga,gb,withPb){
   const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),TZ='TZID=America/Sao_Paulo';
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grade 2027.1 FAU//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+ie('Grade 2027.1 · Cenário '+st.cur),'X-WR-TIMEZONE:America/Sao_Paulo','BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:-03','END:STANDARD','END:VTIMEZONE'];
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grade 2027.1 FAU//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+ie(LG('Grade 2027.1 · Cenário ','Timetable 2027.1 · Scenario ')+st.cur),'X-WR-TIMEZONE:America/Sao_Paulo','BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:-03','END:STANDARD','END:VTIMEZONE'];
   let n=0;
   const ev=(uid,s,a,b,sum,loc,desc)=>{const f=new Date(a);while(f.getDay()!==s.d+1)f.setDate(f.getDate()+1);if(f>b)return;const u=new Date(b);u.setDate(u.getDate()+1);
     L.push('BEGIN:VEVENT','UID:'+uid+'@grade2027-fau','DTSTAMP:'+stamp,`DTSTART;${TZ}:${ymd(f)}T${hms(s.a)}`,`DTEND;${TZ}:${ymd(f)}T${hms(s.b)}`,`RRULE:FREQ=WEEKLY;UNTIL=${ymd(u)}T025959Z`,'SUMMARY:'+ie(sum),...(loc?['LOCATION:'+ie(loc)]:[]),...(desc?['DESCRIPTION:'+ie(desc)]:[]),'END:VEVENT');n++};
-  chosen().forEach(({c,t})=>{const[a,b]=span(c,t,ga,gb);t.s.forEach((s,i)=>ev(`${c.code}-${t.l}-${i}-${st.cur}`.replace(/\s/g,''),s,a,b,c.code+' · '+c.name,t.room||(c.remote?'Remota':'FAU USP'),[t.p,c.turmas.length>1?'Turma '+t.l:'',t.per?PER[t.per]:'',c.note||''].filter(Boolean).join('\n')))});
-  if(withPb)st.pb[st.cur].forEach(p=>p.d.forEach(d=>ev(`pb-${p.id}-${d}-${st.cur}`,{d,a:p.a,b:p.b},ga,gb,p.label||'Horário pessoal','','')));
+  chosen().forEach(({c,t})=>{const[a,b]=span(c,t,ga,gb);t.s.forEach((s,i)=>ev(`${c.code}-${t.l}-${i}-${st.cur}`.replace(/\s/g,''),s,a,b,c.code+' · '+c.name,roomTxt(t.room)||(c.remote?LG('Remota','Remote'):'FAU USP'),[t.p,c.turmas.length>1?LG('Turma ','Section ')+tl(t.l):'',t.per?PER[t.per]:'',noteTxt(c)||''].filter(Boolean).join('\n')))});
+  if(withPb)st.pb[st.cur].forEach(p=>p.d.forEach(d=>ev(`pb-${p.id}-${d}-${st.cur}`,{d,a:p.a,b:p.b},ga,gb,p.label||LG('Horário pessoal','Personal time'),'','')));
   L.push('END:VCALENDAR');
   return{txt:L.map(fold).join('\r\n')+'\r\n',n};
 }
 function calDlg(){
-  if(!chosen().length){toast('A grade está vazia');return}
-  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Levar para o Google Agenda</h2>
-  <p class="dtx">Gera um arquivo de calendário com cada aula repetindo toda semana. As disciplinas da pós começam na data de início delas; os MIP/MOP valem só no seu bimestre.</p>
-  <form id="calf" class="frm"><div class="two"><div><label for="cala">Início das aulas da graduação</label><input id="cala" type="date" value="${esc(st.cal.a)}"></div><div><label for="calb">Fim do semestre</label><input id="calb" type="date" value="${esc(st.cal.b)}"></div></div>
-  <p class="dtx" style="margin-top:4px">Confira essas duas datas no calendário escolar da USP: os documentos da alocação não trazem as datas da graduação.</p>
-  ${st.pb[st.cur].length?'<label class="chk"><input type="checkbox" id="calp"> Incluir os horários pessoais</label>':''}
+  if(!chosen().length){toast(LG('A grade está vazia','The timetable is empty'));return}
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">${LG('Cenário','Scenario')} ${st.cur}</div><h2>${LG('Levar para o Google Agenda','Send to Google Calendar')}</h2>
+  <p class="dtx">${LG('Gera um arquivo de calendário com cada aula repetindo toda semana. As disciplinas da pós começam na data de início delas; os MIP/MOP valem só no seu bimestre.','Creates a calendar file with each class repeating every week. Graduate courses begin on their own start date; MIP/MOP courses only run in their two-month term.')}</p>
+  <form id="calf" class="frm"><div class="two"><div><label for="cala">${LG('Início das aulas da graduação','Undergraduate classes start')}</label><input id="cala" type="date" value="${esc(st.cal.a)}"></div><div><label for="calb">${LG('Fim do semestre','Semester ends')}</label><input id="calb" type="date" value="${esc(st.cal.b)}"></div></div>
+  <p class="dtx" style="margin-top:4px">${LG('Confira essas duas datas no calendário escolar da USP: os documentos da alocação não trazem as datas da graduação.','Check these two dates against the USP academic calendar: the allocation documents don’t include undergraduate dates.')}</p>
+  ${st.pb[st.cur].length?`<label class="chk"><input type="checkbox" id="calp"> ${LG('Incluir os horários pessoais','Include personal times')}</label>`:''}
   <p id="calerr" class="err" hidden></p>
-  <div class="drow"><button type="button" class="btn" id="calc">Cancelar</button><button class="btn pri">${icon('down')}<span>Baixar arquivo .ics</span></button></div></form>
-  <p class="dtx" style="margin:14px 0 0">No Google Agenda (computador): engrenagem › Configurações › Importar e exportar › Importar. Dica: crie antes uma agenda só para a grade, assim dá para apagar tudo de uma vez.</p>`;
+  <div class="drow"><button type="button" class="btn" id="calc">${LG('Cancelar','Cancel')}</button><button class="btn pri">${icon('down')}<span>${LG('Baixar arquivo .ics','Download .ics file')}</span></button></div></form>
+  <p class="dtx" style="margin:14px 0 0">${LG('No Google Agenda (computador): engrenagem › Configurações › Importar e exportar › Importar. Dica: crie antes uma agenda só para a grade, assim dá para apagar tudo de uma vez.','In Google Calendar (desktop): gear › Settings › Import & export › Import. Tip: first create a calendar just for the timetable, so you can delete everything at once.')}</p>`;
   dlg.showModal();
   $('calc').onclick=()=>dlg.close();
   $('calf').onsubmit=async e=>{e.preventDefault();
     const ga=isoD($('cala').value),gb=isoD($('calb').value),er=$('calerr');
-    if(!ga||!gb||gb<=ga){er.textContent='Confira as datas: o fim precisa ser depois do início.';er.hidden=false;return}
+    if(!ga||!gb||gb<=ga){er.textContent=LG('Confira as datas: o fim precisa ser depois do início.','Check the dates: the end must be after the start.');er.hidden=false;return}
     st.cal={a:$('cala').value,b:$('calb').value};save();
     const{txt,n}=buildIcs(ga,gb,$('calp')&&$('calp').checked);
-    const fn=`grade-2027-1-cenario-${st.cur}.ics`,r=await trySave(fn,txt);
-    if(r){dlg.close();toast(n+' aulas semanais exportadas');return}if(r===false)return;
+    const fn=LG(`grade-2027-1-cenario-${st.cur}.ics`,`timetable-2027-1-scenario-${st.cur}.ics`),r=await trySave(fn,txt);
+    if(r){dlg.close();toast(LG(n+' aulas semanais exportadas',n+' weekly classes exported'));return}if(r===false)return;
     dlg.className='wide';
-    dlg.innerHTML=`<h2>Copie o calendário</h2><p class="dtx">Esta visualização não deixa baixar arquivos. Copie o texto abaixo, cole num editor de texto (Bloco de Notas, TextEdit em modo texto simples) e salve como <b>${esc(fn)}</b>. Depois importe esse arquivo no Google Agenda (Configurações → Importar e exportar). </p>
+    dlg.innerHTML=`<h2>${LG('Copie o calendário','Copy the calendar')}</h2><p class="dtx">${LG(`Esta visualização não deixa baixar arquivos. Copie o texto abaixo, cole num editor de texto (Bloco de Notas, TextEdit em modo texto simples) e salve como <b>${esc(fn)}</b>. Depois importe esse arquivo no Google Agenda (Configurações → Importar e exportar).`,`This view doesn’t allow downloads. Copy the text below, paste it into a text editor (Notepad, TextEdit in plain-text mode) and save it as <b>${esc(fn)}</b>. Then import that file into Google Calendar (Settings → Import & export).`)}</p>
     <div class="shot"><textarea id="icst" readonly></textarea></div>
-    <div class="drow"><button type="button" class="btn" id="icsc">Fechar</button><button type="button" class="btn pri" id="icscp">${icon('copy')}<span>Copiar texto</span></button></div>`;
+    <div class="drow"><button type="button" class="btn" id="icsc">${LG('Fechar','Close')}</button><button type="button" class="btn pri" id="icscp">${icon('copy')}<span>${LG('Copiar texto','Copy text')}</span></button></div>`;
     $('icst').value=txt;$('icsc').onclick=()=>dlg.close();
-    $('icscp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Calendário copiado')}catch(e){$('icst').select();toast('Selecionado · use Copiar do sistema')}};
+    $('icscp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast(LG('Calendário copiado','Calendar copied'))}catch(e){$('icst').select();toast(LG('Selecionado · use Copiar do sistema','Selected · use your system’s Copy'))}};
   };
 }
 $('calB').addEventListener('click',calDlg);
@@ -669,9 +688,9 @@ function stamp(x,cells,X,Y,W,H){
 function pageGrid(){
   const ch=chosen(),items=layout(),{cv,x}=newPage();
   const{nc,tot,busy}=stats();
-  const d=new Date(),today=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
-  header(x,'Grade 2027.1','FAU USP · 1º semestre · gerado em '+today);
-  stamp(x,[['Cenário',st.cur],['Disciplinas',String(ch.length)],['Créditos',tot.toLocaleString('pt-BR',{maximumFractionDigits:1})],['Dias ocupados',busy+' de 5'],['Em choque',String(nc),nc>0]],360,40,PW-400,58);
+  const d=new Date(),today=d.toLocaleDateString(LOC(),{day:'2-digit',month:EN()?'short':'2-digit',year:'numeric'});
+  header(x,LG('Grade 2027.1','Timetable 2027.1'),LG('FAU USP · 1º semestre · gerado em ','FAU USP · 1st semester · generated on ')+today);
+  stamp(x,[[LG('Cenário','Scenario'),st.cur],[LG('Disciplinas','Courses'),String(ch.length)],[LG('Créditos','Credits'),num(tot)],[LG('Dias ocupados','Busy days'),busy+LG(' de 5',' of 5')],[LG('Em choque','Clashing'),String(nc),nc>0]],360,40,PW-400,58);
   const h0=Math.min(8,...items.map(i=>Math.floor(i.s.a/60))),h1=Math.max(18,...items.map(i=>Math.ceil(i.s.b/60)));
   const L=76,T=120,HD=28,R=PW-40,B=PH-56,cw=(R-L)/5,y0=T+HD,hh=(B-y0)/(h1-h0);
   x.lineWidth=1;x.strokeStyle=LINE;
@@ -687,10 +706,10 @@ function pageGrid(){
     x.fillStyle=c;x.fillRect(bx,by,3,bh);
     const narrow=bw<90,tx=bx+8,tw=bw-12;let ty=by+15;const lim=by+bh-6;
     x.fillStyle=c;x.font=fnt(700,narrow?10.5:12,'condensed');
-    x.fillText(it.pb?'Pessoal':it.c.code+(it.t.per?' · '+(it.t.per==='b1'?'1º bim':'2º bim'):''),tx,ty);ty+=narrow?13:15;
+    x.fillText(it.pb?LG('Pessoal','Personal'):it.c.code+(it.t.per?' · '+(it.t.per==='b1'?LG('1º bim','term 1'):LG('2º bim','term 2')):''),tx,ty);ty+=narrow?13:15;
     if(!it.pb&&it.t.p&&by+bh-ty>40){x.fillStyle=MUT;x.font=fnt(400,narrow?9.5:10.5,'condensed');let pt=profShort(it.t.p);while(pt.length>4&&x.measureText(pt).width>tw)pt=pt.slice(0,-2).trimEnd()+'…';if(x.measureText(pt).width>tw)pt=pt.slice(0,-1);x.fillText(pt.replace(/…+$/,'…'),tx,ty);ty+=narrow?12.5:14}
     const ns=narrow?10:11.5,lh=ns*1.22;x.font=fnt(400,ns,'condensed');x.fillStyle=INK;
-    const meta=fm(it.s.a)+'–'+fm(it.s.b)+(it.t.room?' · '+it.t.room:''),hasMeta=lim-ty>lh*2;
+    const meta=fm(it.s.a)+'–'+fm(it.s.b)+(it.t.room?' · '+roomTxt(it.t.room):''),hasMeta=lim-ty>lh*2;
     for(const ln of wrap(x,it.c.name,tw)){if(ty>lim-(hasMeta?lh+2:0))break;x.fillText(ln,tx,ty);ty+=lh}
     if(hasMeta){x.fillStyle=MUT;x.font=fnt(400,narrow?9.5:10.5,'condensed');x.fillText(wrap(x,meta,tw)[0],tx,lim)}
     x.restore();
@@ -698,19 +717,19 @@ function pageGrid(){
   });
   let lx=40;const ly=PH-26;x.font=fnt(400,11.5);
   Object.entries(SRC).forEach(([k,v])=>{x.fillStyle=PC[k];rr(x,lx,ly-9,10,10,2);x.fill();x.fillStyle=MUT;x.fillText(v.n,lx+15,ly);lx+=x.measureText(v.n).width+34});
-  if(st.pb[st.cur].length){x.fillStyle=PC.pb;rr(x,lx,ly-9,10,10,2);x.fill();x.fillStyle=MUT;x.fillText('Horário pessoal',lx+15,ly);lx+=x.measureText('Horário pessoal').width+34}
-  if(nc){x.strokeStyle=BAD;x.lineWidth=1.5;rr(x,lx,ly-9,10,10,2);x.stroke();x.fillStyle=MUT;x.fillText('Choque de horário',lx+15,ly)}
-  x.textAlign='right';x.fillText('Grade 2027.1 FAU · ferramenta feita por aluno, não oficial',PW-40,ly);x.textAlign='left';
+  if(st.pb[st.cur].length){const hp=LG('Horário pessoal','Personal time');x.fillStyle=PC.pb;rr(x,lx,ly-9,10,10,2);x.fill();x.fillStyle=MUT;x.fillText(hp,lx+15,ly);lx+=x.measureText(hp).width+34}
+  if(nc){x.strokeStyle=BAD;x.lineWidth=1.5;rr(x,lx,ly-9,10,10,2);x.stroke();x.fillStyle=MUT;x.fillText(LG('Choque de horário','Time clash'),lx+15,ly)}
+  x.textAlign='right';x.fillText(LG('Grade 2027.1 FAU · ferramenta feita por aluno, não oficial','FAU Timetable 2027.1 · made by a student, not official'),PW-40,ly);x.textAlign='left';
   return cv;
 }
 function pagesList(){
   const rows=chosen().sort((a,b)=>a.t.s[0].d-b.t.s[0].d||a.t.s[0].a-b.t.s[0].a);
-  const cols=[['Código',84],['Disciplina',272],['Turma',50],['Horário',176],['Créditos',62],['Docente',266],['Local',133]];
+  const cols=[[LG('Código','Code'),84],[LG('Disciplina','Course'),272],[LG('Turma','Section'),50],[LG('Horário','Time'),176],[LG('Créditos','Credits'),62],[LG('Docente','Instructor'),266],[LG('Local','Room'),133]];
   const out=[];let pg,x,y;
-  const start=()=>{pg=newPage();x=pg.x;out.push(pg.cv);header(x,'Disciplinas escolhidas','Cenário '+st.cur+' · grade 2027.1');y=128;let cx=40;x.fillStyle=MUT;x.font=fnt(600,11.5);cols.forEach(([t,w])=>{x.fillText(t,cx,y);cx+=w});y+=8;x.strokeStyle=INK;x.lineWidth=1.2;x.beginPath();x.moveTo(40,y);x.lineTo(PW-40,y);x.stroke();y+=20};
+  const start=()=>{pg=newPage();x=pg.x;out.push(pg.cv);header(x,LG('Disciplinas escolhidas','Chosen courses'),LG('Cenário '+st.cur+' · grade 2027.1','Scenario '+st.cur+' · timetable 2027.1'));y=128;let cx=40;x.fillStyle=MUT;x.font=fnt(600,11.5);cols.forEach(([t,w])=>{x.fillText(t,cx,y);cx+=w});y+=8;x.strokeStyle=INK;x.lineWidth=1.2;x.beginPath();x.moveTo(40,y);x.lineTo(PW-40,y);x.stroke();y+=20};
   start();
   rows.forEach(r=>{
-    const cells=[r.c.code,r.c.name,r.c.turmas.length>1?tl(r.t.l):'–',slotTxt(r.t)+(r.t.per?' ('+(r.t.per==='b1'?'1º':'2º')+' bim)':''),hrs(r.t).toLocaleString('pt-BR',{maximumFractionDigits:1}),r.t.p,r.t.room||'–'];
+    const cells=[r.c.code,r.c.name,r.c.turmas.length>1?tl(r.t.l):'–',slotTxt(r.t)+(r.t.per?' ('+(r.t.per==='b1'?LG('1º bim','term 1'):LG('2º bim','term 2'))+')':''),num(hrs(r.t)),r.t.p,roomTxt(r.t.room)||'–'];
     x.font=fnt(400,12.5);const wr=cells.map((v,i)=>wrap(x,v,cols[i][1]-14));const n=Math.max(...wr.map(a=>a.length)),rh=n*16;
     if(y+rh>PH-40){start()}
     let cx=40;
@@ -743,38 +762,38 @@ const cvBytes=cv=>new Promise((ok,ko)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok
 async function trySave(filename,data){
   const dl=await getDl();if(!dl)return null;
   try{await dl.save({filename,data});return true}
-  catch(e){const c=e&&e.code;if(c==='declined'){toast('Download cancelado');return false}if(c==='rate_limited'){toast('Aguarde alguns segundos e tente de novo');return false}return null}
+  catch(e){const c=e&&e.code;if(c==='declined'){toast(LG('Download cancelado','Download cancelled'));return false}if(c==='rate_limited'){toast(LG('Aguarde alguns segundos e tente de novo','Wait a few seconds and try again'));return false}return null}
 }
 function showImages(cvs,why){
   dlg.className='wide';
-  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Sua grade em imagem</h2>
-  <p class="dtx">${esc(why)} <b>No celular:</b> toque e segure a imagem e escolha salvar. <b>No computador:</b> clique com o botão direito e use “Salvar imagem como…”, ou copie e cole direto no WhatsApp.</p>
-  <div class="shot">${cvs.map((cv,i)=>`<figure><img alt="Grade do cenário ${st.cur}${cvs.length>1?', página '+(i+1):''}" src="${cv.toDataURL('image/png')}"><figcaption><span>${cvs.length>1?'Página '+(i+1)+' de '+cvs.length:'Grade'}</span><button type="button" class="btn" data-cp="${i}">${icon('copy')}<span>Copiar imagem</span></button></figcaption></figure>`).join('')}</div>
-  <div class="drow"><button type="button" class="btn pri" id="shok">Fechar</button></div>`;
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">${LG('Cenário','Scenario')} ${st.cur}</div><h2>${LG('Sua grade em imagem','Your timetable as an image')}</h2>
+  <p class="dtx">${esc(why)} ${LG('<b>No celular:</b> toque e segure a imagem e escolha salvar. <b>No computador:</b> clique com o botão direito e use “Salvar imagem como…”, ou copie e cole direto no WhatsApp.','<b>On a phone:</b> tap and hold the image and choose save. <b>On a computer:</b> right-click and use “Save image as…”, or copy and paste it straight into WhatsApp.')}</p>
+  <div class="shot">${cvs.map((cv,i)=>`<figure><img alt="${LG('Grade do cenário','Timetable for scenario')} ${st.cur}${cvs.length>1?LG(', página ',', page ')+(i+1):''}" src="${cv.toDataURL('image/png')}"><figcaption><span>${cvs.length>1?LG('Página ','Page ')+(i+1)+LG(' de ',' of ')+cvs.length:LG('Grade','Timetable')}</span><button type="button" class="btn" data-cp="${i}">${icon('copy')}<span>${LG('Copiar imagem','Copy image')}</span></button></figcaption></figure>`).join('')}</div>
+  <div class="drow"><button type="button" class="btn pri" id="shok">${LG('Fechar','Close')}</button></div>`;
   dlg.showModal();$('shok').onclick=()=>dlg.close();
   dlg.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{
-    try{const cv=cvs[+b.dataset.cp];await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>cv.toBlob(r,'image/png'))})]);toast('Imagem copiada · cole no WhatsApp ou onde quiser')}
-    catch(e){toast('Não deu para copiar · salve a imagem tocando nela')}});
+    try{const cv=cvs[+b.dataset.cp];await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>cv.toBlob(r,'image/png'))})]);toast(LG('Imagem copiada · cole no WhatsApp ou onde quiser','Image copied · paste it in WhatsApp or anywhere'))}
+    catch(e){toast(LG('Não deu para copiar · salve a imagem tocando nela','Couldn’t copy · save the image by tapping it'))}});
 }
 dlg.addEventListener('close',()=>{dlg.className=''});
 let busyEx=false;
 async function exportRun(id,label,work){
-  if(busyEx)return;if(!chosen().length&&!st.pb[st.cur].length){toast('A grade está vazia');return}
-  busyEx=true;const b=$(id);setBtn(b,'down','Gerando…');b.classList.add('busy');
+  if(busyEx)return;if(!chosen().length&&!st.pb[st.cur].length){toast(LG('A grade está vazia','The timetable is empty'));return}
+  busyEx=true;const b=$(id);setBtn(b,'down',LG('Gerando…','Generating…'));b.classList.add('busy');
   try{await fontsReady();await work()}
-  catch(e){toast('Não foi possível gerar o arquivo')}
-  finally{busyEx=false;b.classList.remove('busy');setBtn(b,id==='png'?'img':'down',label)}
+  catch(e){toast(LG('Não foi possível gerar o arquivo','Could not generate the file'))}
+  finally{busyEx=false;b.classList.remove('busy');setBtn(b,id==='png'?'img':'down',BTX(id))}
 }
-$('pdf').addEventListener('click',()=>exportRun('pdf','Exportar PDF',async()=>{
+$('pdf').addEventListener('click',()=>exportRun('pdf','',async()=>{
   const dl=await getDl();
   if(dl){let J=null;try{J=await loadPdf()}catch(e){}
-    if(J){const r=await trySave(`grade-2027-1-cenario-${st.cur}.pdf`,await buildPdf(J));if(r){toast('PDF salvo');return}if(r===false)return}}
-  showImages([pageGrid(),...pagesList()],'Esta visualização não deixa baixar o PDF, então montamos as páginas como imagem.');
+    if(J){const r=await trySave(LG(`grade-2027-1-cenario-${st.cur}.pdf`,`timetable-2027-1-scenario-${st.cur}.pdf`),await buildPdf(J));if(r){toast(LG('PDF salvo','PDF saved'));return}if(r===false)return}}
+  showImages([pageGrid(),...pagesList()],LG('Esta visualização não deixa baixar o PDF, então montamos as páginas como imagem.','This view doesn’t allow PDF downloads, so the pages were made into images.'));
 }));
-$('png').addEventListener('click',()=>exportRun('png','Exportar PNG',async()=>{
-  const cv=pageGrid(),r=await trySave(`grade-2027-1-cenario-${st.cur}.png`,await cvBytes(cv));
-  if(r){toast('Imagem salva');return}if(r===false)return;
-  showImages([cv],'Esta visualização não deixa baixar arquivos direto.');
+$('png').addEventListener('click',()=>exportRun('png','',async()=>{
+  const cv=pageGrid(),r=await trySave(LG(`grade-2027-1-cenario-${st.cur}.png`,`timetable-2027-1-scenario-${st.cur}.png`),await cvBytes(cv));
+  if(r){toast(LG('Imagem salva','Image saved'));return}if(r===false)return;
+  showImages([cv],LG('Esta visualização não deixa baixar arquivos direto.','This view doesn’t allow direct downloads.'));
 }));
 // ---------- theme button placement (top of page on mobile) ----------
 {const mq=matchMedia('(max-width:820px)'),hr=document.querySelector('.hrow'),place=()=>{const b=$('thm');(mq.matches?$('thmM'):hr).appendChild(b)};place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)}
@@ -794,9 +813,13 @@ const ICO={
 };
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
 function setBtn(b,n,txt){b.innerHTML=icon(n)+'<span>'+esc(txt)+'</span>'}
-document.querySelectorAll('.btn[data-i]').forEach(b=>setBtn(b,b.dataset.i,b.textContent.trim()));
+const BT={yrB:['Montar pelo ano','Build by year'],cmpB:['Comparar cenários','Compare scenarios'],pbB:['Bloquear horário','Block time'],pdf:['Exportar PDF','Export PDF'],png:['Exportar PNG','Export PNG'],calB:['Google Agenda','Google Calendar'],copy:['Copiar grade','Copy timetable'],clear:['Limpar cenário','Clear scenario']};
+const BTX=id=>LG(...BT[id]);
+const drawBtns=()=>document.querySelectorAll('.btn[data-i]').forEach(b=>{if(!b.classList.contains('busy'))setBtn(b,b.dataset.i,BTX(b.id))});
+drawBtns();
 // ---------- by year ----------
-const YRS={au:[['1','1º ano'],['2','2º ano'],['3','3º ano'],['4','4º ano'],['5a','5º ano · TFG I'],['5b','5º ano · TFG II e Estágio']],dg:[['1','1º ano'],['2','2º ano'],['3','3º ano'],['4','4º ano'],['5a','5º ano · TCC I'],['5b','5º ano · TCC II']]};
+const YRS0={au:[['1','1º ano','Year 1'],['2','2º ano','Year 2'],['3','3º ano','Year 3'],['4','4º ano','Year 4'],['5a','5º ano · TFG I','Year 5 · TFG I'],['5b','5º ano · TFG II e Estágio','Year 5 · TFG II and Internship']],dg:[['1','1º ano','Year 1'],['2','2º ano','Year 2'],['3','3º ano','Year 3'],['4','4º ano','Year 4'],['5a','5º ano · TCC I','Year 5 · TCC I'],['5b','5º ano · TCC II','Year 5 · TCC II']]};
+const YRS=new Proxy(YRS0,{get:(t,k)=>t[k]&&t[k].map(([v,p,e])=>[v,LG(p,e)])});
 const ALT={au2:['AUT0514','PHA0313']};
 const yearCodes=(src,y,alt)=>{const A=ALT[src+y],L=yearCodes0(src,y);return A?L.filter(c=>!A.includes(c)||c===(alt||A[0])):L};
 const yearCodes0=(src,y)=>y==='5a'?(src==='au'?['1601101']:['1610042']):y==='5b'?(src==='au'?['1601102','1601112']:['1610044']):C.filter(c=>c.src===src&&c.cat==='ob'&&c.ano===y+'º ano').map(c=>c.code);
@@ -812,21 +835,21 @@ function yearPlan(src,y,replace,alt){
 }
 function yearDlg(){
   const pv=st.yr||{src:'au',y:'1'},has=Object.keys(sel()).length>0;
-  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Montar pelo ano</h2>
-  <p class="dtx">Coloca na grade as obrigatórias do seu ano, já escolhendo turmas que não chocam entre si. Depois é só trocar de turma clicando no bloco e completar com optativas.</p>
-  <form id="yrf" class="frm"><div class="two"><div><label for="yrs">Curso</label><select id="yrs"><option value="au">Arquitetura e Urbanismo</option><option value="dg">Design</option></select></div>
-  <div><label for="yry">Ano</label><select id="yry"></select></div></div>
-  <div id="yraw" hidden><label for="yra">Escolha uma das duas (a matrícula é numa só)</label><select id="yra"></select></div>
-  ${has?`<label class="chk"><input type="checkbox" id="yrr"> Limpar as disciplinas do cenário ${st.cur} antes</label>`:''}
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">${LG('Cenário','Scenario')} ${st.cur}</div><h2>${LG('Montar pelo ano','Build by year')}</h2>
+  <p class="dtx">${LG('Coloca na grade as obrigatórias do seu ano, já escolhendo turmas que não chocam entre si. Depois é só trocar de turma clicando no bloco e completar com optativas.','Adds your year’s required courses to the timetable, picking sections that don’t clash with each other. Then just switch sections by clicking a block and add electives.')}</p>
+  <form id="yrf" class="frm"><div class="two"><div><label for="yrs">${LG('Curso','Program')}</label><select id="yrs"><option value="au">${LG('Arquitetura e Urbanismo','Architecture and Urbanism')}</option><option value="dg">Design</option></select></div>
+  <div><label for="yry">${LG('Ano','Year')}</label><select id="yry"></select></div></div>
+  <div id="yraw" hidden><label for="yra">${LG('Escolha uma das duas (a matrícula é numa só)','Choose one of the two (you enroll in only one)')}</label><select id="yra"></select></div>
+  ${has?`<label class="chk"><input type="checkbox" id="yrr"> ${LG(`Limpar as disciplinas do cenário ${st.cur} antes`,`Clear scenario ${st.cur}’s courses first`)}</label>`:''}
   <ul class="yl" id="yrl"></ul>
-  <div class="drow"><button type="button" class="btn" id="yrc">Cancelar</button><button class="btn pri" id="yrok">Adicionar</button></div></form>`;
+  <div class="drow"><button type="button" class="btn" id="yrc">${LG('Cancelar','Cancel')}</button><button class="btn pri" id="yrok">${LG('Adicionar','Add')}</button></div></form>`;
   const S$=$('yrs'),Y$=$('yry');S$.value=pv.src;
   const fillY=keep=>{Y$.innerHTML=YRS[S$.value].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');if(keep&&YRS[S$.value].some(o=>o[0]===pv.y))Y$.value=pv.y};
   const A$=$('yra'),altOf=()=>ALT[S$.value+Y$.value]?A$.value:null;
   const fillA=()=>{const A=ALT[S$.value+Y$.value];$('yraw').hidden=!A;if(A){const cur=A.find(c=>c in sel())||(pv.alt&&A.includes(pv.alt)?pv.alt:A[0]);A$.innerHTML=A.map(c=>`<option value="${c}">${esc(c)} · ${esc(byCode[c].name)}</option>`).join('');A$.value=cur}};
   const draw=()=>{const plan=yearPlan(S$.value,Y$.value,$('yrr')&&$('yrr').checked,altOf());const n=plan.filter(p=>!p.had).length;
-    $('yrl').innerHTML=plan.map(p=>{const t=p.c.turmas[p.ti];return`<li class="${p.cl?'x':''}${p.had?' in':''}" style="--c:var(${SRC[p.c.src].c})"><b>${esc(p.c.code)}</b><span>${esc(p.c.name)}</span><small>${p.had?'Já está na grade':`${p.c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(slotTxt(t))}${p.cl?' · choca com a grade':''}`}</small></li>`}).join('')||'<li><span>Nenhuma obrigatória encontrada.</span></li>';
-    setBtn($('yrok'),'plus',n?`Adicionar ${n} disciplina${n>1?'s':''}`:'Nada a adicionar');$('yrok').disabled=!n};
+    $('yrl').innerHTML=plan.map(p=>{const t=p.c.turmas[p.ti];return`<li class="${p.cl?'x':''}${p.had?' in':''}" style="--c:var(${SRC[p.c.src].c})"><b>${esc(p.c.code)}</b><span>${esc(p.c.name)}</span><small>${p.had?LG('Já está na grade','Already in timetable'):`${p.c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(slotTxt(t))}${p.cl?LG(' · choca com a grade',' · clashes with timetable'):''}`}</small></li>`}).join('')||`<li><span>${LG('Nenhuma obrigatória encontrada.','No required courses found.')}</span></li>`;
+    setBtn($('yrok'),'plus',n?LG(`Adicionar ${n} disciplina${n>1?'s':''}`,`Add ${n} course${n>1?'s':''}`):LG('Nada a adicionar','Nothing to add'));$('yrok').disabled=!n};
   fillY(true);fillA();draw();
   S$.onchange=()=>{fillY(false);fillA();draw()};Y$.onchange=()=>{fillA();draw()};A$.onchange=draw;if($('yrr'))$('yrr').onchange=draw;
   dlg.showModal();
@@ -834,7 +857,7 @@ function yearDlg(){
   $('yrf').onsubmit=e=>{e.preventDefault();const rp=$('yrr')&&$('yrr').checked,plan=yearPlan(S$.value,Y$.value,rp,altOf());
     if(rp)st.sc[st.cur]={};plan.forEach(p=>{if(!p.had)sel()[p.c.code]=p.ti});
     st.yr={src:S$.value,y:Y$.value,alt:altOf()||pv.alt};F.fit=null;save();dlg.close();render();
-    toast(plan.filter(p=>!p.had).length+' obrigatórias na grade · clique num bloco para trocar a turma')};
+    toast(plan.filter(p=>!p.had).length+LG(' obrigatórias na grade · clique num bloco para trocar a turma',' required courses added · click a block to switch section'))};
 }
 $('yrB').addEventListener('click',yearDlg);
 
@@ -843,12 +866,13 @@ const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme: dark)');
 const curTheme=()=>RT.dataset.theme==='dark'||RT.dataset.theme==='light'?RT.dataset.theme:(MQ.matches?'dark':'light');
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-function drawTheme(){const d=curTheme()==='dark',b=$('thm');b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');b.title=b.getAttribute('aria-label')}
+function drawTheme(){const d=curTheme()==='dark',b=$('thm');b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?LG('Mudar para modo claro','Switch to light mode'):LG('Mudar para modo escuro','Switch to dark mode'));b.title=b.getAttribute('aria-label')}
 $('thm').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';RT.dataset.theme=n;try{localStorage.setItem('grade2027_theme',n)}catch(e){}drawTheme()});
 MQ.addEventListener?.('change',drawTheme);
 new MutationObserver(drawTheme).observe(RT,{attributes:true,attributeFilter:['data-theme']});
 drawTheme();
 function render(){drawStamp();drawSheet();renderList()}
+addEventListener('langchange',()=>{if(dlg.open)dlg.close();drawFilters();drawBtns();drawTheme();render()});
 let rw;const ro=new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(drawSheet,80)});ro.observe(document.body);
 render();
 }
