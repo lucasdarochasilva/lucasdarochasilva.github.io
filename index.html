@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 2027.1 FAU · monte sua grade</title>
+<meta name="description" content="Monte sua grade do 1º semestre de 2027 da FAU USP: graduação em Arquitetura e Urbanismo e Design, e pós AU e Design. Veja choques, compare cenários e exporte PDF, PNG ou Google Agenda.">
+<meta name="theme-color" content="#16171b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grade 2027.1 FAU">
+<meta property="og:description" content="Monte sua grade do 1º semestre de 2027 da FAU USP: AU, Design e pós. Choques, cenários e exportação em PDF, PNG e Google Agenda.">
+<meta property="og:url" content="https://lucasdarochasilva.github.io/">
+<meta property="og:image" content="https://lucasdarochasilva.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, precise and calm, like a drafting room
+   IDEA a prancha (technical drawing sheet): the week is the drawing, the summary is the carimbo (title block)
+   PICTURE the weekly timetable itself, drawn large, blocks colored by course of origin, clashes hatched red
+   COLOUR white sheet, graphite ink; blue AU, teal Pós-AU, amber Design, violet Pós-Design; red hatch for clashes
+   TYPE Archivo expanded for titles and the carimbo, Archivo condensed inside blocks
+   LAYOUT laptop: catalogue column left (360px), sheet right; phone: carimbo, sheet, then catalogue */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#16171b,#ecedf0);--mut:light-dark(#61646d,#9a9ea8);--line:light-dark(#d9dbe0,#2c2f36);--soft:light-dark(#f4f5f7,#1a1c20);--au:light-dark(#2747d6,#7d93ff);--pau:light-dark(#0b8577,#4fd1bf);--dg:light-dark(#c77800,#ffb547);--pdg:light-dark(#7638c2,#b88cff);--bad:light-dark(#d01c1c,#ff5d5d);--pb:light-dark(#6b7079,#a3a8b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);height:100%}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden}
+main{display:flex;flex-direction:column;height:100%;overflow:auto;padding:16px max(2vw,16px) 24px}
+.top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.thm{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.thm:hover{border-color:var(--ink)}
+.mtop{display:none}
+@media(max-width:820px){.mtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 14px}.mtop b{display:block;font-size:24px;line-height:1.05;letter-spacing:-.02em;font-weight:800;font-variation-settings:"wdth" 118}.mtop span span,.mtop div span{display:block;font-size:13px;color:var(--mut);margin-top:3px}}
+.thm svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;font-variation-settings:"wdth" 118;font-weight:800}
+.sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--bg)}
+#q:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:2px;flex:none}
+.list{overflow:auto;flex:1;padding:6px 8px 16px}
+.count{font-size:12px;color:var(--mut);padding:8px 8px 2px}
+.it{border-radius:8px;padding:9px 10px 9px 12px;cursor:pointer;border-left:4px solid var(--c);margin:2px 0;position:relative}
+.it:hover{background:var(--soft)}
+.it.on{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.it .cd{font-weight:700;font-size:13px;font-variation-settings:"wdth" 80;letter-spacing:.01em}
+.it .nm{font-size:14px;line-height:1.3;margin:1px 0 2px}
+.it .pf{font-size:12.5px;line-height:1.35;color:color-mix(in srgb,var(--ink) 72%,var(--bg));margin:0 0 4px}
+.it .meta{font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 10px}
+.tag{font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.x{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}
+.tag.ok{background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c)}
+.tur{margin-top:8px;display:grid;gap:4px}
+.tb{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 9px;font-size:13px;cursor:pointer;min-height:40px;align-items:center}
+.tb:hover{border-color:var(--c)}
+.tb.sel{border-color:var(--c);box-shadow:inset 3px 0 0 var(--c)}
+.tb.cl{color:var(--bad)}
+.tb small{color:var(--mut);white-space:nowrap}
+.stamp{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);margin-bottom:14px}
+.stamp>div{border-left:1px solid var(--ink);padding:6px 12px}
+.stamp>div:first-child{border-left:0}
+.stamp b{display:block;font-size:22px;line-height:1.1;font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums}
+.stamp span{font-size:12px;color:var(--mut)}
+.stamp .bad b{color:var(--bad)}
+.scn{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.scn button{min-width:40px;height:40px;border:1px solid var(--ink);background:var(--bg);border-radius:6px;font-weight:700;cursor:pointer}
+.scn button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.btn{height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.busy .ic .ar{animation:dl 0.9s ease-in-out infinite}
+@keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.btn.busy .ic .ar{animation:none}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-left:auto}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sheet{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;flex:none;background:var(--bg)}
+.dh{position:sticky;top:-16px;z-index:3;background:var(--bg);border-bottom:1px solid var(--ink);padding:8px 6px;font-weight:700;font-size:13px;text-align:center;font-variation-settings:"wdth" 112}
+.hrs,.col{position:relative;height:calc(var(--h) * 16)}
+.col{border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--h) - 1px),var(--line) calc(var(--h) - 1px),var(--line) var(--h))}
+.hrs span{position:absolute;right:6px;font-size:11.5px;color:var(--mut);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.band-p{position:absolute;left:0;right:0;background:var(--soft);opacity:.6;pointer-events:none}
+.blk{position:absolute;border-radius:5px;padding:4px 6px;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--c) 16%,var(--bg));border-left:3px solid var(--c);font-size:12px;line-height:1.25;font-variation-settings:"wdth" 78;transition:transform .15s}
+.blk:hover{transform:translateY(-1px);box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 18%,transparent)}
+.blk b{display:block;font-size:12.5px;color:var(--c)}
+.blk i{font-style:normal;color:var(--mut);display:block}
+.blk.cf{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 22%,var(--bg)) 0 6px,color-mix(in srgb,var(--c) 14%,var(--bg)) 6px 12px);outline:1.5px solid var(--bad)}
+.ghost{position:absolute;left:3px;right:3px;border:2px dashed var(--c);border-radius:5px;background:color-mix(in srgb,var(--c) 10%,transparent);pointer-events:none;z-index:2;font-size:12px;padding:3px 6px;font-weight:700;color:var(--c);font-variation-settings:"wdth" 78}
+.empty{position:absolute;inset:30% 8%;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:14px;pointer-events:none}
+.notes{font-size:12.5px;color:var(--mut);margin-top:10px;max-width:900px}
+dialog{border:1.5px solid var(--ink);border-radius:8px;padding:20px;max-width:min(480px,92vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .35)}
+dialog h2{font-size:20px;line-height:1.15;margin:4px 0 8px;font-variation-settings:"wdth" 110}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:10px 0}
+dialog dt{color:var(--mut)}
+dialog select{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:16px;background:var(--bg)}
+.drow{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.blk u{display:block;text-decoration:none;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 1px}
+dialog.wide{max-width:min(760px,94vw)}
+.shot{margin:12px 0 0;max-height:58vh;overflow:auto;display:grid;gap:10px}
+.shot figure{margin:0;display:grid;gap:6px}
+.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;-webkit-touch-callout:default;user-select:auto}
+.shot figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.shot textarea{width:100%;height:160px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)}
+.btn.rm{border-color:var(--bad);color:var(--bad)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.blk.pbk{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pb) 12%,var(--bg)) 0 7px,color-mix(in srgb,var(--pb) 22%,var(--bg)) 7px 14px)}
+.blk.pbk.cf{outline:1.5px solid var(--bad)}
+.fitband{position:absolute;left:2px;right:2px;border:2px dashed var(--ink);border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);pointer-events:none}
+.col{cursor:copy}
+.lnk{display:inline-block;margin-top:8px;font-size:13px;color:var(--au);text-underline-offset:2px}
+.lnk.off{color:var(--mut)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:block;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:12px;cursor:pointer}
+.card:hover{border-color:var(--ink)}
+.card.cur{border:2px solid var(--ink)}
+.card .ch{display:block;margin-bottom:10px}
+.card .ch b{display:block;font-size:20px;font-variation-settings:"wdth" 112}
+.card .ch span{font-size:13px;color:var(--mut)}
+.card em{font-style:normal;color:var(--bad)}
+.sheet.mini{grid-template-columns:26px repeat(5,minmax(0,1fr));pointer-events:none}
+.sheet.mini .dh{position:static;font-size:11px;padding:4px 0}
+.sheet.mini .hrs span{font-size:10px;right:3px}
+.sheet.mini .blk{padding:1px 3px;font-size:10px}
+.sheet.mini .blk b{font-size:10px}
+.frm label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.frm input[type=text],.frm input:not([type]),.frm input[type=time],.frm input[type=date]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:16px;background:var(--bg)}
+.frm fieldset{border:0;padding:0;margin:10px 0 0}
+.frm legend{font-size:13px;color:var(--mut);padding:0;margin-bottom:4px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.days label,.chk{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:6px;padding:0 10px;min-height:40px;cursor:pointer}
+.chk{margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:13px;margin:8px 0 0}
+.dtx{font-size:14px;color:var(--mut);margin:0 0 6px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.frm select{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:16px;background:var(--bg)}
+.yl{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line);max-height:42vh;overflow:auto}
+.yl li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.yl b{color:var(--c);font-size:13px;white-space:nowrap}
+.yl small{grid-column:2;color:var(--mut);font-size:12.5px}
+.yl .x small{color:var(--bad)}
+.yl .in{opacity:.55}
+[hidden]{display:none!important}
+@media(max-width:820px){html,body{height:auto}.app{display:flex;flex-direction:column-reverse;height:auto}aside{height:auto;border-right:0;border-top:1px solid var(--line)}.list{overflow:visible}main{overflow:visible;height:auto}.dh{top:0}.stamp{grid-template-columns:repeat(2,minmax(0,1fr))}.stamp>div{border-left:0;border-top:1px solid var(--ink)}.stamp>div:nth-child(-n+2){border-top:0}.stamp>div:nth-child(even){border-left:1px solid var(--ink)}.stamp>div:first-child{grid-column:1/-1;border-left:0}.stamp>div:nth-child(2){border-top:1px solid var(--ink);border-left:0}.legend{margin-left:0}}
+@media(max-width:600px){.acts .btn{flex:1 1 calc(50% - 8px);padding:0 8px;font-size:13.5px}.legend{gap:6px 12px}.sheet{grid-template-columns:30px repeat(5,minmax(0,1fr))}.blk{padding:3px 3px;font-size:11px}.blk i{display:none}.dh{font-size:11.5px;padding:6px 2px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.blk{transition:none}}
+</style>
+<script>try{const t=localStorage.getItem('grade2027_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="top">
+    <div class="hrow"><h1>Disciplinas 2027.1</h1><button class="thm" id="thm" type="button"></button></div>
+    <p class="sub">Clique para pôr na grade · clique num horário vazio da grade para ver o que cabe ali</p>
+    <input id="q" type="search" placeholder="Buscar código, nome ou docente" autocomplete="off">
+    <div class="chips" id="srcF"></div>
+    <div class="chips" id="dayF"></div>
+    <div class="chips" id="moreF"></div>
+    <div class="chips" id="fitF"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+</aside>
+<main>
+  <div class="mtop"><div><b>Grade 2027.1</b><span>FAU USP · monte a sua grade</span></div><span id="thmM"></span></div>
+  <div class="stamp" id="stamp"></div>
+  <div class="acts">
+    <div class="scn" id="scn"></div>
+    <button class="btn pri" id="yrB" data-i="wand">Montar pelo ano</button>
+    <button class="btn" id="cmpB" data-i="cols">Comparar cenários</button>
+    <button class="btn" id="pbB" data-i="lock">Bloquear horário</button>
+    <button class="btn" id="pdf" data-i="down">Exportar PDF</button>
+    <button class="btn" id="png" data-i="img">Exportar PNG</button>
+    <button class="btn" id="calB" data-i="share">Google Agenda</button>
+    <button class="btn" id="copy" data-i="copy">Copiar grade</button>
+    <button class="btn" id="clear" data-i="trash">Limpar cenário</button>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+  <div class="cmp" id="cmp" hidden></div>
+  <p class="notes">Fontes: alocação da graduação AU (planilha, 1º sem 2027), alocação da graduação em Design (CoC 09/11/2026), quadros da pós AU e Design (atualizados em 19/11/2026). MIP/MOP do Design acontecem quarta e sexta, em um bimestre (1º: 10/mar–5/mai, 2º: 7/mai–25/jun); só há choque entre eles se forem do mesmo bimestre. AUH1301 (optativa de terça) foi cancelada e não aparece. Salas: reservas.fau.usp.br. A escolha fica salva só neste navegador.</p>
+  <p class="notes">Ferramenta feita por aluno, <b>não oficial</b> da USP ou da FAU. Os horários vêm das alocações divulgadas e podem mudar: a matrícula vale pelo que está no Júpiter. Achou um erro? Avise quem te mandou o link.</p>
+</main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+<script>
+{
+const SRC={au:{n:'Graduação AU',c:'--au'},pau:{n:'Pós AU',c:'--pau'},dg:{n:'Graduação Design',c:'--dg'},pdg:{n:'Pós Design',c:'--pdg'}};
+const CAT={ob:'Obrigatória',op:'Optativa',mop:'MIP/MOP',pos:'Pós-graduação',tcc:'TCC/TFG'};
+const DAYS=['seg','ter','qua','qui','sex'],DN=['Segunda','Terça','Quarta','Quinta','Sexta'];
+const PER={b1:'1º bim (10/mar–5/mai)',b2:'2º bim (7/mai–25/jun)'};
+// turma: [label, prof, slots "seg 8-12|ter 14-18", room, vagas, per]
+const C=[];
+const add=(code,name,src,cat,ano,turmas,x={})=>C.push({code,name,src,cat,ano,turmas:turmas.map(t=>({l:t[0],p:t[1],sl:t[2],room:t[3]||'',v:t[4]||'',per:t[5]||''})),...x});
+const many=(profs,sl,room,v,start=1)=>profs.map((p,i)=>[String(i+start),p,sl,room,v]);
+// ---------- Graduação AU ----------
+add('PCC0201','Geometria Descritiva (I)','au','ob','1º ano',[['1','Fernando Akira Kurokawa','seg 8-10','811',40],['2','Cheng Liang Yee','seg 8-10','805',40],['3','Fernando Akira Kurokawa','seg 10-12','811',40],['4','Cheng Liang Yee','seg 10-12','805',40]]);
+{const P=['Artur Rozestraten','Eduardo Pizarro','João Carlos de Oliveira Cesar','Lucas Melchiori','Rosaria Ono','Joice Genaro Gomes'],R=['802','','810','','',''];
+add('AUT0510','Geometria Aplicada à Produção Arquitetônica (I)','au','ob','1º ano',[...P.map((p,i)=>[String(i+1),p,'seg 8-10',R[i],13]),...P.map((p,i)=>[String(i+7),p,'seg 10-12',R[i],13])]);}
+add('AUP0608','Fundamentos de Projeto','au','ob','1º ano',[['Todas','Rodrigo Queiroz, Felipe Noto, Nuno Fonseca, Ana Barone, Myrna Nascimento, Tatiana Sakurai, Maria Teresa Kerr Saraiva, Gabriel Pedrosa, Eugênio Queiroga','seg 14-18|ter 14-18|qui 14-18|sex 14-18','812','']],{note:'Turmas variam por dia: 2 na seg, 9 na ter (grupos GDPR, GDPL, GDDI, GDPV, GDPA), 2 na qui, 3 na sex.'});
+add('AUP0156','Arquitetura: Projeto 1','au','ob','2º ano',many(['Álvaro Puntoni','César Shundi','Juliana Braga','Helena Ayoub','Paulo Emilio Buarque','Professor contratado (edital FAU004/2026)'],'seg 14-18|ter 14-18','804/05/06',32));
+add('PEF2601','Estruturas na Arquitetura I: Fundamentos','au','ob','2º ano',[['1','Mário Eduardo Senatore Soares','seg 8-12','807',80],['2','Pedro Wellington Teixeira','seg 8-12','809',80]]);
+add('AUH0310','História da Arte II','au','ob','2º ano',[['1','Alecsandra Matias de Oliveira','ter 10-12','808',50],['2','Agnaldo Farias','ter 10-12','809',50],['3','Guilherme Wisnik','ter 10-12','811',50]]);
+add('AUP0160','Arquitetura: Projeto 3','au','ob','3º ano',many(['Alexandre Delijaicov','Francisco Spadoni','Milton Braga','Pablo Hereñu','Luís Antônio Jorge'],'seg 14-18|ter 14-18','807',38));
+add('PEF2603','Estruturas na Arquitetura III: Sistemas Reticulados e Laminares','au','ob','3º ano',many(['Leila Cristina Meneghetti Valverdes','Ruy Marcelo Pauletti','Marcelo José Bianco'],'seg 8-12','801',54));
+add('AUT0192','Infra-Estrutura Urbana e Meio Ambiente','au','ob','4º ano',many(['Angelo Filardo Júnior','Caio Santo Amore','João Fernando Meyer'],'seg 8-12','812',54));
+add('AUH0141','Viagem de Estudos: Arte, Arquitetura e Urbanismo','au','op','',[['1','Rodrigo Almeida Bastos','seg 8-12','804',40]]);
+add('AUT0182','Construção do Edifício 1','au','ob','1º ano',many(['Claudia de Andrade Oliveira','Elisa Muianga','Paula Noia'],'ter 8-12','801',54));
+add('AUH0238','História da Urbanização e do Urbanismo II','au','ob','3º ano',many(['Jorge Bassani','Leandro Medrano'],'ter 8-12','807',75));
+add('AUT0288','Conforto Ambiental 4 - Projeto','au','ob','4º ano',many(['Denise Duarte','Leonardo Monteiro','Luciana da Rocha Alves','Michele Rossi','Ranny Michalski'],'ter 8-12','812',32));
+add('AUT0587','Modelagem da Informação da Construção (BIM)','au','op','4º ano',[['1','Norberto Corrêa da Silva Moura','ter 8-12','LCG1',20]]);
+add('AUP0197','Projeto: Arquitetura e Cinema (condensada)','au','op','',[['1','Marta Bogéa','seg 14-18','a definir',34]],{note:'Horário corrigido pelo Júpiter: segunda 14h–18h (a planilha dizia terça de manhã).'});
+add('AUP0345','Linguagem do Desenho','au','op','',[['1','Feres Lourenço Khoury','ter 14-18','',24]]);
+add('AUP0183','Estrutura no Projeto de Edifício','au','op','',[['1','Anália Amorim','ter 14-18','',24]]);
+add('AUH0236','História da Urbanização e do Urbanismo I','au','ob','1º ano',many(['Ana Claudia Castro','Flávia Brito do Nascimento','Renato Cymbalista'],'qua 8-12','807',50));
+add('AUH0412','Téc. Retrospectivas: Estudo e Preservação dos Bens Culturais','au','ob','3º ano',many(['Beatriz Mugayar Kühl','Pedro Augusto Vieira Santos','Rodrigo Almeida Bastos'],'qua 8-12','812',50));
+add('AUT0520','Prática Profissional e Organização do Trabalho','au','ob','4º ano',many(['Joice Genaro Gomes','Rosaria Ono'],'qua 8-10','808',40));
+add('1601101','Trabalho Final de Graduação I','au','tcc','5º ano',[['Camila','Maria Camila D\'Ottaviano','qua 8-12','804',25],['Karina','Karina Oliveira Leitão','qua 8-12','805',24],['Paulo Emilio','Paulo Emilio Buarque','qua 8-12','805',24],['Ana Lanna','Ana Lucia Duarte Lanna','qua 8-12','801',75],['Paulo Cesar','Paulo Cesar Xavier Pereira (sênior)','qua 8-12','801',75]]);
+add('1601102','Trabalho Final de Graduação II','au','tcc','5º ano',[['Pizarro','Eduardo Pimentel Pizarro','qua 8-12','804',25],['Karina','Karina Oliveira Leitão','qua 8-12','805',24],['Paulo Emilio','Paulo Emilio Buarque','qua 8-12','805',24],['Ana Lanna','Ana Lucia Duarte Lanna','qua 8-12','801',75],['Paulo Cesar','Paulo Cesar Xavier Pereira (sênior)','qua 8-12','801',75]]);
+add('1601112','Estágio Obrigatório Supervisionado','au','ob','10º sem',[['qua','Fabiana Lopes de Oliveira','qua 8-12','806',40],['qui','Beatriz Mugayar Kühl','qui 8-12','809',150]]);
+add('AUP0193','Arquitetura: Projeto / Optativa 4','au','op','',[['1','Alexandre Delijaicov, com Juliana Junqueira e Rodrigo Mendes de Souza','qua 8-12','a definir',24]]);
+add('AUH0101','Arquitetura na América Portuguesa','au','op','',[['1','Andrea Buchidid Loewen','qua 8-12','805',30]]);
+add('AUP0563','Estruturação do Espaço Urbano: Produção Imobiliária Contemporânea','au','op','',[['1','Luciana Royer, Felipe Noto, Helena Ayoub, Maria Lucia Refinetti','qui 8-12','a definir',30]],{note:'Horário corrigido pelo Júpiter: só quinta 8h–12h (a planilha também listava na quarta).'});
+add('AUT0282','Conforto Ambiental 1 - Fundamentos','au','ob','1º ano',many(['Alessandra Shimomura','Luciana da Rocha Alves','Michele Rossi','Roberta Mülfarth'],'qui 8-12','812',40));
+add('AUT0514','Computação Gráfica','au','ob','2º ano',[['1','Marcelo Giacaglia','qui 8-10','LCG2',20],['2','Norberto Moura','qui 8-10','LCG1',20],['3','Marcelo Giacaglia','qui 10-12','LCG2',20],['4','Norberto Moura','qui 10-12','LCG1',20]]);
+add('PHA0313','Instalações e Equipamentos Hidráulicos','au','ob','2º ano',many(['Fabio Cunha Lofrano','João Miguel Merces Bega'],'qui 8-12','807',38));
+add('AUP0276','Planejamento Urbano: Introdução','au','ob','2º ano',many(['Eduardo Nobre','Maria de Lourdes Zuquim','Raquel Rolnik','Ângela Pilotto','Maria Beatriz Rufino'],'qui 14-18|sex 14-18','801',36));
+add('AUT0186','Construção do Edifício 3','au','ob','3º ano',[['1','Elisa Muianga','qui 8-12','804',40],['2','Fabiana Lopes de Oliveira','qui 8-12','805',40],['3','Lucas Melchiori','qui 8-12','806',40],['4','Paula Noia','qui 8-12','808',40]]);
+add('AUP0652','Planejamento da Paisagem','au','ob','3º ano',many(['Adriana Sandre','Arthur Cabral','Catharina Lima','Cecilia Angileli','Patrícia Sanches','Vladimir Bartalini'],'qui 14-18','807',32));
+add('AUP0282','Desenho Urbano e Projeto dos Espaços da Cidade','au','ob','4º ano',many(['Nuno Fonseca','Isadora Guerreiro','Karina Leitão','João Sette Whitaker','Paula Santoro'],'qui 8-12','808/09/10',34));
+add('AUT0585','Tecnologia da Cor','au','op','',[['1','João Carlos de Oliveira Cesar','qui 8-12','802',22]]);
+add('AUP0717','O Desenho: Teoria e Prática','au','op','',[['1','Rodrigo Queiroz','qui 14-18','806',24]]);
+add('AUP0489','Arquitetura Modelar Temporária','au','op','',[['1','Lara Leite Barbosa','qui 14-18','a definir',24]]);
+add('AUP0553','Políticas de Habitação Social','au','op','',[['1','Isadora de Andrade Guerreiro','qui 14-18','a definir',30]]);
+add('AUP0369','Poéticas da Deriva Urbana','au','op','',[['1','Clice Mazzilli','qui 14-18','a definir',20]]);
+add('AUH0119','História da Paisagem Brasileira','au','op','',[['1','Hugo Segawa, com Euler Sandeville Jr.','qui 14-18','804',40]]);
+add('1601125','Módulo 1: Extensão – Oralidade, Memória e Acervos Comunitários','au','op','',[['1','Alecsandra Matias, Amália dos Santos, Joana D\'Arc de Oliveira','qui 14-18','806',50]]);
+add('AUH0308','História da Arte I','au','ob','1º ano',[['1','Alecsandra Matias de Oliveira','sex 8-12','806',30],['2','Agnaldo Farias','sex 8-12','809',30],['3','Guilherme Wisnik','sex 8-12','809',30],['4','Luciano Migliaccio','sex 8-12','811',30],['5','Renata Maria de Almeida Martins','sex 8-12','811',30]]);
+add('AUH0514','Fundamentos Sociais da Arquitetura e Urbanismo I','au','ob','2º ano',[['1','Amália Cristóvão dos Santos','sex 8-12','803',50],['2','Ana Lucia Duarte Lanna','sex 8-12','812',50],['3','Victor Próspero','sex 8-12','805',50]]);
+add('AUH0160','História e Teorias da Arquitetura II','au','ob','3º ano',many(['Hugo Segawa','Joana D\'Arc de Oliveira','Ivo Renato Giroto'],'sex 8-12','807',50));
+add('AUP0346','Projeto Visual Gráfico e Ambiental','au','ob','3º ano',many(['Clice Mazzilli','Gustavo Curcio','Leandro Velloso','Maria Cecilia Loschiavo dos Santos','Patrícia Amorim','Vania Medeiros'],'sex 14-18','801/08/09',32));
+add('AUP0654','Projeto da Paisagem','au','ob','4º ano',[['1','Arthur Cabral','sex 8-12','801/809',46],['2','Fábio Mariz Gonçalves','sex 8-12','801/809',47],['3','Patrícia Sanches','sex 8-12','801/809',47],['4','Cecilia Machado','sex 8-12','801/809',46]]);
+add('AUP0195','Projeto e Contexto','au','op','',[['1','Rosana Miranda','sex 14-18','a definir',30]]);
+add('AUP0545','Habitação de Interesse Social','au','op','',[['1','Nabil Bonduki','sex 8-12','a definir',30]]);
+add('AUP0663','Projeto de Praça Urbana','au','op','',[['1','Catharina Lima','sex 14-18','a definir',30],['2','Adriana Afonso Sandre','sex 14-18','a definir',30]]);
+add('AUH0253','História da Habitação Social nos Séculos XX e XXI','au','op','',[['1','Ana Claudia Castro e Nilce Aravecchia','sex 8-12','804',30]]);
+// ---------- Pós AU ----------
+const pos=(code,name,src,prof,sl,start,room,x={})=>add(code,name,src,'pos','',[['única',prof,sl,room,'']],{start,...x});
+pos('AUT5837','A Tecnologia do Concreto Aplicada à Arquitetura','pau','Fabiana Oliveira (colab. Paula Noia)','seg 8-12','15/03','Sala 803');
+pos('AUT5843','Projeto, Percepção e Conforto: da Cidade ao Edifício','pau','Alessandra Shimomura e Michele Rossi','seg 14-18','01/03','Remota',{remote:1});
+pos('AEU5020','Leituras Programadas de História da Arquitetura','pau','Nilce Aravecchia (colab. Alessandro Octaviani)','seg 14-18','01/03','');
+pos('AUT5818','Tecnologia e Gestão da Infraestrutura Regional e Urbana','pau','Angelo Filardo Jr. e Ricardo Silva','ter 8:30-12:30','02/03','Sala 803');
+pos('AEU5019','Território, Gênero e Interseccionalidades (concentrada)','pau','Paula Santoro e colaboradoras (EUR, UFRGS)','ter 8:30-12:30','02/03 a 06/04','Remota',{remote:1,note:'Concentrada: só de 02/03 a 06/04.'});
+pos('AEU5008','Grandes Projetos Urbanos: Avaliação Crítica da Prática Recente','pau','Camila D\'Ottaviano, Eduardo Nobre e Jorge Bassani','ter 14-18','09/03','Sala 804');
+pos('AUP5915','Projeto Urbano e Contexto','pau','Rosana Miranda','ter 17-21','09/03','Remota',{remote:1});
+pos('AUT5848','Ergonomia, Ambiente Urbano e Edifício: Interações Físicas, Ambientais, Socioculturais e Psicológicas','pau','Roberta Mülfarth','qua 8-12','03/03','USP Cidades');
+pos('AUT5846','Acústica Arquitetônica e Urbana','pau','Luciana Alves e Ranny Michalski','qua 8-12','03/03','Sala 810');
+pos('AEU5010','Espaços Narrados: Territórios Poéticos da Cultura Brasileira','pau','Agnaldo Farias e Luís Antônio Jorge','qua 8-12','03/03','LABAUH2');
+pos('AUP5911','Formação Urbana e Condicionantes da Produção do Espaço no Brasil','pau','João Sette','qua 8-12','10/03','FAU');
+pos('AUP5898','Seminários de Pesquisa em Planejamento Urbano e Regional','pau','Maria de Lourdes Zuquim, Maria Cristina Leme e Isadora Guerreiro','qua 9-13','10/03','FAU');
+pos('AUH5859','Arquitetura, Historiografia e Crítica','pau','José Lira (colabs. Magaly Pulhez, Paula Dedecca, Victor Próspero)','qua 14-18','03/03','FAU');
+pos('AUT5834','Arquitetura Extrema: Concepção e Construção de Projetos com Alto Desempenho','pau','Arthur Lara','qua 14-18','03/03','Sala 810 / LCG2');
+pos('AUP5897','Projeto de Arquitetura de Infraestruturas Urbanas Fluviais','pau','Alexandre Delijaicov e Luís Antônio Jorge','qua 14-18','10/03','LabProj');
+pos('AUT5808','Análise de Projetos de Desenvolvimento Urbano e Imobiliário','pau','João Meyer','qua 18-22','03/03','Sala 805');
+pos('AUT5832','Preparação Pedagógica para o Ensino de Arquitetura e Urbanismo','pau','Caio Santo Amore, Fábio Mariz e Ivo Giroto','qui 8-12','04/03','Sala 803');
+pos('AUH5876','Amazônia Indígena, Ribeirinha, Urbana: Ecologia de Saberes e Desafio Decolonial','pau','Luciano Migliaccio e Renata Martins','qui 8-12','11/03','Remota',{remote:1});
+pos('AUP5912','Projeto em Pauta: Arquitetura Contemporânea','pau','Anália Amorim, César Iwamizu e Marta Bogéa','qui 9-13','11/03','Sala 802');
+pos('AUT5836','Representações: Imaginário e Tecnologia','pau','Artur Rozestraten (colab. Arthur Cabral)','qui 9-13','04/03','Ateliê Fraccaroli');
+pos('AUT5847','Conforto Ambiental em Edificações: Adaptação à Realidade em Crise','pau','Denise Duarte e Leonardo Monteiro','qui 9-13','04/03','Remota*',{remote:1,note:'Terá 3 aulas práticas de laboratório (bancada e campo) concentradas em dois dias consecutivos.'});
+pos('AUH5708','Produção e Apropriação do Espaço Metropolitano','pau','Paulo Cesar Pereira','qui 14-18','11/03','FAU');
+pos('AUP5919','Produção do Espaço Urbano e Finanças Contemporâneas: o Papel do Fundo Público','pau','Luciana Royer','qui 14-18','11/03','FAU');
+pos('AUH5875','Tópicos Especiais em Teorias e História da Arquitetura','pau','Andrea Loewen','qui 14:30-18:30','11/03','FAU');
+pos('AUT5828','Análise do Desempenho Técnico-Construtivo e da Qualidade de Edifícios','pau','Claudia Oliveira e Elisa Muianga','qui 14-18','18/03','Sala 811');
+pos('AUT5826','Sistemas de Informação Espacial','pau','Marcelo Giacaglia','qui 15-19','18/03','Remota',{remote:1});
+pos('AUH5816','Metodologia e Prática da Reabilitação Urbanística e Arquitetônica','pau','Beatriz Kühl, Pedro Santos e Rodrigo Bastos','qui 15-20','11/03','FAU');
+pos('AUT5805','Avaliação Pós-Ocupação do Ambiente Construído','pau','Rosaria Ono e Sheila Ornstein','sex 8:30-12:30','12/03','Sala 802');
+// ---------- Pós Design ----------
+pos('DSG5014','O Design Posto em Questão','pdg','Maria Cecília Loschiavo e Tatiana Sakurai','seg 8-12','08/03','FAU');
+pos('DSG5030','Design para Todos: da Centralidade do Sujeito às Abordagens Mais-que-Humanas','pdg','Denise Dantas','ter 14-18','02/03','FAU');
+pos('DSG5021','Design e Inovação para Saúde e Bem-Estar','pdg','Cristiane Bertoldi e Sara Goldchmit','qua 14-18','10/03','FAU');
+pos('DSG5029','22 Arquétipos como Dispositivos de Design para a Inovação','pdg','Lara Barbosa','qui 9-13','04/03','FAU');
+pos('DSG5011','Design e Abordagem Sistêmica','pdg','Cyntia Malaguti e Tomas Barata (colab. Fernanda Faust)','qui 14-18','04/03','Remota',{remote:1});
+pos('DSG5010','Fundamentos da Pesquisa Científica em Design','pdg','Luís Cláudio Portugal','sex 14-18','12/03','FAU');
+// ---------- Graduação Design ----------
+const N='18:50-22:30',N1='18:50-20:30',N2='20:50-22:30';
+add('AUP2422','Fundamentos do Projeto: Experimentação e Materialidade','dg','ob','1º ano',many(['Myrna de Arruda Nascimento','Amanda de Carvalho'],'seg '+N,'',20));
+add('AUP2430','Introdução ao Projeto de Produto','dg','ob','2º ano',many(['Aline Darc','Igor Lacroix'],'seg '+N,'',20));
+add('PRO2317','Ergonomia II','dg','ob','3º ano',[['1','Tiago Sigahi','seg '+N1,'LCGs',40]]);
+add('AUT2512','Design, Ambiente e Sustentabilidade','dg','ob','3º ano',many(['Cyntia Santos Malaguti','Tomas Queiroz Ferreira Barata'],'seg '+N2,'809',20));
+add('PRO3612','Inovação e Empreendedorismo','dg','ob','4º ano',[['1','Thayla Zomer','seg '+N1,'808',40]]);
+add('PRO3611','Viabilidade e Gestão de Projetos em Design','dg','ob','4º ano',[['1','Clóvis Alvarenga Netto','seg '+N2,'808',40]]);
+add('AUT2518','Materiais e Processos de Produção I','dg','ob','1º ano',[['1','Tomas Queiroz Ferreira Barata','ter '+N1,'809',20],['2','Tomas Queiroz Ferreira Barata','ter '+N2,'809',20]]);
+add('AUT2522','Técnicas de Visualização e Representação I','dg','ob','1º ano',[['1','Arthur Lara','ter '+N1,'810',10],['2','Fernanda Gomes Faust','ter '+N1,'810',10],['3','Arthur Lara','ter '+N2,'810',10],['4','Fernanda Gomes Faust','ter '+N2,'810',10]]);
+add('EAD0788','Consumo na Contemporaneidade','dg','ob','2º ano',[['1','Guilherme de Farias Shiraishi','ter '+N1,'806',40]]);
+add('AUH2808','História do Design II','dg','ob','2º ano',[['1','Felipe Kaizer Santos','ter '+N2,'808',40]]);
+add('CCA0314','Teorias do Signo','dg','ob','3º ano',[['1','Anderson Vinícius Romanini','ter '+N1,'805',40]]);
+add('EAD0789','Gestão de Marcas','dg','ob','3º ano',[['1','Guilherme de Farias Shiraishi','ter '+N2,'806',40]]);
+add('AUH2805','Estudos Dirigidos em História, Crítica e Projeto de Design','dg','op','4º ano',[['1','Damião Esdras Araujo Arraes','ter '+N,'811',30]]);
+add('PCS3539','Tecnologia da Computação Gráfica','dg','op','4º ano',[['1','Ricardo Nakamura e Renan Vinicius','ter '+N,'LCGs/807',40]]);
+add('AUH2818','História da Arte, da Arquitetura e suas Técnicas','dg','ob','1º ano',[['1','Giselle Beiguelman','qua '+N,'807',40]]);
+add('AUP2328','Introdução ao Projeto Visual','dg','ob','2º ano',[['1','Gustavo Curcio','qua '+N,'',40]]);
+add('AUT2501','Desenho Paramétrico e Fabricação Digital','dg','op','2º ao 5º',[['1','Arthur Lara','qua '+N,'LCG2',20]]);
+const MS='qua '+N+'|sex '+N;
+add('1610203','MIP: Design: História e Memória','dg','mop','3º/4º ano',[['1','Felipe Kaizer Santos',MS,'808',24,'b1']]);
+add('1610209','MIP: Design e Fatores Humanos','dg','mop','3º/4º ano',[['1','Aline Darc',MS,'810',20,'b2'],['2','Fernanda Faust',MS,'810',20,'b2']]);
+add('AUP2023','MOP: Design Editorial','dg','mop','3º/4º ano',[['1','Patricia Amorim',MS,'',20,'b2']]);
+add('AUP2021','MOP: Design da Informação','dg','mop','3º/4º ano',[['1','Silvia Trein Heimfarth Dapper',MS,'',20,'b1']]);
+add('AUP2009','MOP: Design e Biomimética','dg','mop','3º/4º ano',[['1','Igor Lacroix',MS,'',20,'b1']]);
+add('AUP2011','MOP: Design para o Lazer','dg','mop','3º/4º ano',[['1','Amanda de Carvalho',MS,'',20,'b2']]);
+add('AUP2017','MOP: Design para a Saúde e Bem-Estar','dg','mop','3º/4º ano',[['1','Cristiane Aun Bertoldi',MS,'',20,'b1'],['2','Sara Goldchmit',MS,'',20,'b1']]);
+add('AUP2005','MOP: Design para Usuários Específicos','dg','mop','3º/4º ano',[['1','Denise Dantas',MS,'',20,'b1']]);
+add('AUP2007','MOP: Laboratório do Futuro','dg','mop','3º/4º ano',[['1','Amanda Monteiro',MS,'',20,'b2']]);
+add('AUP2320','Tipografia','dg','ob','1º ano',many(['Priscila Farias','Silvia Trein Heimfarth Dapper'],'qui '+N,'',22));
+add('AUP2428','Introdução ao Design de Serviços','dg','ob','2º ano',[['1','Cristiane Aun Bertoldi','qui '+N,'',13],['2','Leandro Velloso','qui '+N,'',13],['3','Amanda Monteiro','qui '+N,'',14]]);
+add('AUH2812','História do Design IV','dg','ob','3º ano',[['1','Damião Esdras Araujo Arraes','qui '+N1,'809',40]]);
+add('PCS3099','Computação Interativa','dg','ob','3º ano',many(['Ricardo Nakamura','Renan Vinicius'],'qui '+N2,'LCGs/807',20));
+add('CRP0551','Design para a Comunicação','dg','ob','4º ano',[['1','Hugo Fernando Salinas Fortes Junior','qui '+N,'808','']]);
+add('AUT2503','Design, Cultura e Materialidade','dg','op','3º/4º ano',[['1','Cyntia Santos Malaguti','qui '+N,'806','']]);
+add('AUP2318','Linguagens Visuais','dg','ob','1º ano',many(['Gabriel Pedrosa','Vania Medeiros'],'sex '+N,'',20));
+add('AUP2432','Metodologia de Projeto em Design','dg','ob','2º ano',[['1','Luís Cláudio Portugal do Nascimento','sex '+N,'','']]);
+add('1610042','Trabalho de Conclusão de Curso I','dg','tcc','5º ano',[['1','Leandro Velloso e Cristiane Bertoldi','sex '+N,'',50]]);
+add('1610044','Trabalho de Conclusão de Curso II','dg','tcc','5º ano',[['1','Leandro Velloso e Cristiane Bertoldi','sex '+N,'',50]]);
+
+// ---------- helpers ----------
+const tm=s=>{const[h,m]=s.split(':');return(+h)*60+(+m||0)};
+const fm=m=>Math.floor(m/60)+(m%60?':'+String(m%60).padStart(2,'0'):'h');
+C.forEach((c,i)=>{c.i=i;c.turmas.forEach(t=>{t.s=t.sl.split('|').map(x=>{const[d,r]=x.trim().split(' ');const[a,b]=r.split('-');return{d:DAYS.indexOf(d),a:tm(a),b:tm(b)}})});c.days=[...new Set(c.turmas.flatMap(t=>t.s.map(s=>s.d)))];c.hay=(c.code+' '+c.name+' '+c.turmas.map(t=>t.p).join(' ')).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()});
+const byCode=Object.fromEntries(C.map(c=>[c.code,c]));
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const slotTxt=t=>t.s.map(s=>DAYS[s.d]+' '+fm(s.a)+'–'+fm(s.b)).join(' · ');
+const tl=l=>/^\d+$/.test(l)?'T'+l:l;
+const hrs=t=>t.s.reduce((a,s)=>a+(s.b-s.a),0)/60;
+const perOv=(p,q)=>!p||!q||p===q;
+const clash=(t,u)=>perOv(t.per,u.per)&&t.s.some(s=>u.s.some(v=>s.d===v.d&&s.a<v.b&&v.a<s.b));
+
+// ---------- state ----------
+const KEY='grade2027_v1';
+let st={cur:'A',sc:{A:{},B:{},C:{}}};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.sc)st=o}}catch(e){}
+st.pb=st.pb||{};for(const k of ['A','B','C']){st.sc[k]=st.sc[k]||{};st.pb[k]=Array.isArray(st.pb[k])?st.pb[k]:[]}
+st.cal=st.cal||{a:'2027-03-01',b:'2027-07-03'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const sel=(k=st.cur)=>st.sc[k];
+const chosen=(k=st.cur)=>Object.entries(sel(k)).filter(([c])=>byCode[c]).map(([c,ti])=>({c:byCode[c],t:byCode[c].turmas[ti]||byCode[c].turmas[0]}));
+// personal blocks behave like courses on the sheet and in clash checks
+const pblocks=(k=st.cur)=>st.pb[k].map(p=>({c:{code:'pb-'+p.id,name:p.label||'Horário pessoal',src:'pb'},t:{s:p.d.map(d=>({d,a:p.a,b:p.b})),per:'',p:'',room:'',l:''},pb:p}));
+const busyAll=(k=st.cur)=>[...chosen(k),...pblocks(k)];
+const COL=s=>s==='pb'?'--pb':SRC[s].c;
+const nameOf=x=>x.pb?(x.pb.label||'Horário pessoal'):x.c.code;
+const F={q:'',src:new Set(),day:new Set(),cat:'',free:false,mine:false,fit:null};
+let open=null,preview=null,cmp=false;
+const NOEM=new Set(['AUT5818']);// not published on Janus (checked 07/12/2026)
+const ementa=c=>NOEM.has(c.code)?null:c.cat==='pos'?{u:'https://uspdigital.usp.br/janus/Disciplina?sgldis='+encodeURIComponent(c.code),t:'Ementa no Janus'}:{u:'https://uspdigital.usp.br/jupiterweb/obterDisciplina?sgldis='+encodeURIComponent(c.code),t:'Ementa no Júpiter'};
+const emHTML=c=>{const em=ementa(c);return em?`<a class="lnk" href="${esc(em.u)}" target="_blank" rel="noopener">${esc(em.t)} ↗</a>`:'<span class="lnk off">Ementa ainda não publicada no Janus</span>'};
+const fits=(c,f)=>{const ch=busyAll().filter(x=>x.c!==c);return c.turmas.some(t=>t.s.some(s=>s.d===f.d)&&t.s.every(s=>s.d!==f.d||(s.a>=f.a&&s.b<=f.b))&&!ch.some(x=>clash(t,x.t)))};
+
+// ---------- filters UI ----------
+const $=id=>document.getElementById(id);
+$('srcF').innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="chip" data-src="${k}" aria-pressed="false"><span class="dot" style="background:var(${v.c})"></span>${v.n}</button>`).join('');
+$('dayF').innerHTML=DAYS.map((d,i)=>`<button class="chip" data-day="${i}" aria-pressed="false">${DN[i]}</button>`).join('');
+$('moreF').innerHTML=`<button class="chip" data-f="ob" aria-pressed="false">Só obrigatórias</button><button class="chip" data-f="op" aria-pressed="false">Só optativas</button><button class="chip" data-f="free" aria-pressed="false">Sem choque</button><button class="chip" data-f="mine" aria-pressed="false">Escolhidas</button>`;
+$('legend').innerHTML=Object.values(SRC).map(v=>`<span><span class="dot" style="background:var(${v.c})"></span>${v.n}</span>`).join('')+`<span><span class="dot" style="background:var(--pb)"></span>Pessoal</span><span><span class="dot" style="background:var(--bad)"></span>Choque</span>`;
+document.querySelector('aside').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  if(b.id==='fitX'){F.fit=null;render();return}
+  if(b.dataset.src){F.src.has(b.dataset.src)?F.src.delete(b.dataset.src):F.src.add(b.dataset.src)}
+  else if(b.dataset.day){const d=+b.dataset.day;F.day.has(d)?F.day.delete(d):F.day.add(d)}
+  else if(b.dataset.f==='op'||b.dataset.f==='ob'){F.cat=F.cat===b.dataset.f?'':b.dataset.f;document.querySelectorAll('#moreF [data-f=op],#moreF [data-f=ob]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===F.cat));renderList();return}
+  else F[b.dataset.f]=!F[b.dataset.f];
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');renderList();
+});
+$('q').addEventListener('input',e=>{F.q=e.target.value.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();renderList()});
+
+// ---------- list ----------
+const status=c=>{const ch=busyAll().filter(x=>x.c!==c);const bad=c.turmas.map(t=>ch.filter(x=>clash(t,x.t)).map(nameOf));const n=bad.filter(b=>b.length).length;return{bad,all:n===c.turmas.length,some:n>0&&n<c.turmas.length}};
+function renderList(){
+  const S=sel();
+  const rows=C.filter(c=>(!F.q||c.hay.includes(F.q))&&(!F.src.size||F.src.has(c.src))&&(!F.day.size||c.days.some(d=>F.day.has(d)))&&(!F.cat||(F.cat==='ob'?c.cat==='ob'||c.cat==='tcc':c.cat==='op'||c.cat==='mop'||c.cat==='pos'))&&(!F.mine||c.code in S)&&(!F.fit||(!(c.code in S)&&fits(c,F.fit))));
+  const out=[];
+  $('fitF').innerHTML=F.fit?`<button class="chip" id="fitX" aria-pressed="true">Cabe em ${esc(DN[F.fit.d])}, ${esc(fm(F.fit.a))}–${esc(fm(F.fit.b))} <span aria-hidden="true">✕</span></button>`:'';
+  for(const c of rows){
+    const on=c.code in S,stt=on?null:status(c);
+    if(F.free&&!on&&stt.all)continue;
+    const t0=on?c.turmas[S[c.code]]||c.turmas[0]:c.turmas[0];
+    const sameTime=c.turmas.every(t=>t.sl===t0.sl&&t.per===t0.per);
+    let tags=`<span class="tag">${esc(CAT[c.cat])}${c.ano?' · '+esc(c.ano):''}</span>`;
+    if(c.remote)tags+='<span class="tag">Remota</span>';
+    if(c.turmas.length>1)tags+=`<span class="tag">${c.turmas.length} turmas</span>`;
+    if(on)tags+='<span class="tag ok">Na grade</span>';
+    else if(stt.all)tags+=`<span class="tag x">Choca com ${esc([...new Set(stt.bad.flat())].join(', '))}</span>`;
+    else if(stt.some)tags+='<span class="tag x">Algumas turmas chocam</span>';
+    let tur='';
+    if(open===c.code){
+      tur=emHTML(c)+'<div class="tur">'+c.turmas.map((t,ti)=>{const b=stt?stt.bad[ti]:[];return`<button class="tb${on&&S[c.code]===ti?' sel':''}${b&&b.length?' cl':''}" data-ti="${ti}"><span>${c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(t.p)}</span><small>${esc(slotTxt(t))}${t.per?' · '+esc(PER[t.per].split(' (')[0]):''}</small></button>`}).join('')+(on?'<button class="tb cl" data-rm="1"><span>Tirar da grade</span></button>':'')+'</div>';
+    }
+    out.push(`<div class="it${on?' on':''}" data-code="${esc(c.code)}" style="--c:var(${SRC[c.src].c})" tabindex="0" role="button" aria-expanded="${open===c.code}">
+      <div class="cd">${esc(c.code)}</div><div class="nm">${esc(c.name)}</div><div class="pf">${esc([...new Set(c.turmas.map(t=>t.p))].join(' · '))}</div>
+      <div class="meta"><span>${sameTime?esc(slotTxt(t0)):'Vários horários'}</span>${t0.per?'<span>'+esc(PER[t0.per])+'</span>':''}${c.start?'<span>Início '+esc(c.start)+'</span>':''}</div>
+      <div class="meta" style="margin-top:4px">${tags}</div>${tur}</div>`);
+  }
+  $('list').innerHTML=out.join('')||'<p class="count" style="padding:16px">Nenhuma disciplina com esses filtros.</p>';
+  $('count').textContent=`${out.length} de ${C.length} disciplinas`;
+}
+const L=$('list');
+L.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const it=e.target.closest('.it');if(!it)return;const c=byCode[it.dataset.code];
+  const tb=e.target.closest('.tb');
+  if(tb){if(tb.dataset.rm)delete sel()[c.code];else{sel()[c.code]=+tb.dataset.ti;F.fit=null;toast(c.code+' na grade')}save();preview=null;render();return}
+  if(c.turmas.length===1&&!(c.code in sel())){sel()[c.code]=0;F.fit=null;save();toast(c.code+' na grade');open=null;preview=null;render();return}
+  open=open===c.code?null:c.code;renderList();
+});
+L.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('it')){e.preventDefault();e.target.click()}});
+L.addEventListener('mouseover',e=>{const it=e.target.closest('.it');if(!it){if(preview){preview=null;drawGhost()}return}const c=byCode[it.dataset.code];const tb=e.target.closest('.tb');const ti=tb&&tb.dataset.ti!=null?+tb.dataset.ti:(sel()[c.code]??0);const p={c,t:c.turmas[ti]};if(!preview||preview.c!==p.c||preview.t!==p.t){preview=p;drawGhost()}});
+L.addEventListener('mouseleave',()=>{preview=null;drawGhost()});
+
+// ---------- sheet ----------
+const H0=7,H1=23;
+function layout(k=st.cur){
+  const items=[];busyAll(k).forEach(x=>x.t.s.forEach(s=>items.push({...x,s})));
+  items.forEach(a=>{a.cf=items.some(b=>b!==a&&b.c!==a.c&&a.s.d===b.s.d&&a.s.a<b.s.b&&b.s.a<a.s.b&&perOv(a.t.per,b.t.per))});
+  for(let d=0;d<5;d++){
+    const day=items.filter(x=>x.s.d===d).sort((a,b)=>a.s.a-b.s.a||b.s.b-a.s.b);
+    let cl=[],end=-1;
+    const flush=()=>{const lanes=[];cl.forEach(x=>{let k=lanes.findIndex(e=>e<=x.s.a);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=x.s.b;x.k=k});cl.forEach(x=>x.n=lanes.length);cl=[]};
+    day.forEach(x=>{if(x.s.a>=end&&cl.length){flush()}cl.push(x);end=Math.max(end,x.s.b)});flush();
+  }
+  return items;
+}
+const stats=(k=st.cur)=>{const ch=chosen(k),items=layout(k);return{n:ch.length,tot:ch.reduce((a,x)=>a+hrs(x.t),0),busy:new Set(items.filter(x=>!x.pb).map(x=>x.s.d)).size,nc:new Set(items.filter(x=>x.cf&&!x.pb).map(x=>x.c.code)).size,items}};
+const num=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
+function hpx(){return innerWidth<600?40:46}
+// "Ana Maria da Silva, com João Souza" -> "Ana Silva · João Souza"
+const profShort=p=>String(p).split(/\s*(?:,|;|\/|\be\b|\bcom\b)\s*/).map(n=>n.trim()).filter(n=>n.length>1).map(n=>{const w=n.split(/\s+/).filter(x=>!/^(da|de|do|das|dos|e)$/i.test(x));return w.length>2?w[0]+' '+w[w.length-1]:w.join(' ')}).join(' · ');
+function sheetHTML(k,h,mini){
+  const items=layout(k),short=mini||innerWidth<600;
+  let html='<div class="dh"></div>'+DN.map(d=>`<div class="dh">${short?d.slice(0,3):d}</div>`).join('');
+  html+='<div class="hrs">'+Array.from({length:H1-H0-1},(_,i)=>H0+i+1).filter(v=>!mini||v%2===0).map(v=>`<span style="top:${(v-H0)*h}px">${v}h</span>`).join('')+'</div>';
+  for(let d=0;d<5;d++){
+    html+=`<div class="col" data-d="${d}">`;
+    html+=items.filter(x=>x.s.d===d).map(x=>{const top=(x.s.a/60-H0)*h,ht=(x.s.b-x.s.a)/60*h,w=100/x.n;
+      const pos=`style="--c:var(${COL(x.c.src)});top:${top+1}px;height:${ht-2}px;left:calc(${x.k*w}% + 2px);width:calc(${w}% - 4px)"`;
+      const cls='blk'+(x.cf?' cf':'')+(x.pb?' pbk':'');
+      if(mini)return`<div class="${cls}" ${pos}><b>${esc(x.pb?'Pessoal':x.c.code)}</b></div>`;
+      if(x.pb)return`<div class="${cls}" data-pb="${esc(x.pb.id)}" title="${esc(x.c.name)}" ${pos}><b>Pessoal</b>${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}</i></div>`;
+      return`<div class="${cls}" data-code="${esc(x.c.code)}" title="${esc(x.c.code+' – '+x.c.name)}" ${pos}><b>${esc(x.c.code)}${x.t.per?' · '+(x.t.per==='b1'?'1ºB':'2ºB'):''}</b>${x.t.p?`<u title="${esc(x.t.p)}">${esc(profShort(x.t.p))}</u>`:''}${esc(x.c.name)}<i>${esc(fm(x.s.a)+'–'+fm(x.s.b))}${x.t.room?' · '+esc(x.t.room):''}</i></div>`}).join('');
+    html+='</div>';
+  }
+  return{html,items};
+}
+function drawSheet(){
+  const sh=$('sheet'),cp=$('cmp');
+  sh.hidden=cmp;cp.hidden=!cmp;setBtn($('cmpB'),cmp?'back':'cols',cmp?'Voltar à grade':'Comparar cenários');
+  if(cmp){
+    cp.innerHTML=Object.keys(st.sc).map(k=>{const s=stats(k),g=sheetHTML(k,15,true);
+      return`<button class="card${k===st.cur?' cur':''}" data-k="${k}" aria-label="Abrir cenário ${k}"><span class="ch"><b>Cenário ${k}</b><span>${s.n} disc. · ${num(s.tot)} créditos · ${s.busy} dias${s.nc?` · <em>${s.nc} em choque</em>`:''}</span></span><span class="sheet mini" style="--h:15px">${g.html}</span></button>`}).join('');
+    return;
+  }
+  const h=hpx();sh.style.setProperty('--h',h+'px');
+  const g=sheetHTML(st.cur,h,false);sh.innerHTML=g.html;
+  if(F.fit){const col=sh.querySelector(`.col[data-d="${F.fit.d}"]`);col&&col.insertAdjacentHTML('afterbegin',`<div class="fitband" style="top:${(F.fit.a/60-H0)*h}px;height:${(F.fit.b-F.fit.a)/60*h}px"></div>`)}
+  if(!g.items.length)sh.querySelector('.col[data-d="2"]').insertAdjacentHTML('beforeend','<div class="empty" style="inset:35% -120%">Grade vazia. Escolha disciplinas na lista ou clique num horário.</div>');
+  drawGhost();
+}
+function drawGhost(){
+  document.querySelectorAll('.ghost').forEach(g=>g.remove());
+  if(!preview||cmp)return;const h=hpx();
+  preview.t.s.forEach(s=>{const col=document.querySelector(`#sheet .col[data-d="${s.d}"]`);if(!col)return;
+    col.insertAdjacentHTML('beforeend',`<div class="ghost" style="--c:var(${COL(preview.c.src)});top:${(s.a/60-H0)*h}px;height:${(s.b-s.a)/60*h}px">${esc(preview.c.code)}</div>`)});
+}
+$('sheet').addEventListener('click',e=>{
+  const b=e.target.closest('.blk');
+  if(b){if(b.dataset.pb)pbDlg(st.pb[st.cur].find(p=>p.id===b.dataset.pb));else showDlg(byCode[b.dataset.code]);return}
+  const col=e.target.closest('.col');if(!col)return;
+  const d=+col.dataset.d,r=col.getBoundingClientRect(),m=Math.round((H0*60+(e.clientY-r.top)/hpx()*60)/10)*10;
+  const iv=busyAll().flatMap(x=>x.t.s).filter(s=>s.d===d);
+  if(iv.some(s=>s.a<=m&&m<s.b))return;
+  const a=Math.max(H0*60,...iv.filter(s=>s.b<=m).map(s=>s.b)),bb=Math.min(H1*60,...iv.filter(s=>s.a>=m).map(s=>s.a));
+  if(F.fit&&F.fit.d===d&&F.fit.a===a&&F.fit.b===bb)F.fit=null;else F.fit={d,a,b:bb};
+  open=null;render();
+  if(F.fit){toast(`Mostrando o que cabe em ${DN[d]}, ${fm(a)}–${fm(bb)}`);if(innerWidth<=820)$('count').scrollIntoView({behavior:'smooth'})}
+});
+$('cmp').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;st.cur=b.dataset.k;cmp=false;save();render()});
+$('cmpB').addEventListener('click',()=>{cmp=!cmp;preview=null;drawSheet()});
+
+// ---------- stamp & scenarios ----------
+function drawStamp(){
+  const s=stats();
+  $('stamp').innerHTML=`<div><span>Cenário</span><b>${st.cur}</b></div><div><span>Disciplinas</span><b>${s.n}</b></div><div><span>Créditos</span><b>${num(s.tot)}</b></div><div><span>Dias ocupados</span><b>${s.busy} de 5</b></div><div class="${s.nc?'bad':''}"><span>Em choque</span><b>${s.nc}</b></div>`;
+  $('scn').innerHTML=Object.keys(st.sc).map(k=>`<button aria-pressed="${k===st.cur}" data-k="${k}" aria-label="Cenário ${k}">${k}</button>`).join('');
+}
+$('scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cur=b.dataset.k;cmp=false;F.fit=null;save();render()});
+function doClear(){st.sc[st.cur]={};st.pb[st.cur]=[];F.fit=null;save();render();toast('Cenário '+st.cur+' limpo')}
+$('clear').addEventListener('click',()=>{
+  const nd=Object.keys(sel()).length,np=(st.pb[st.cur]||[]).length;
+  if(!nd&&!np){toast('O cenário '+st.cur+' já está vazio');return}
+  if(nd+np<2){doClear();return}
+  const parts=[nd?nd+' disciplina'+(nd>1?'s':''):'',np?np+' bloqueio'+(np>1?'s':'')+' de horário':''].filter(Boolean).join(' e ');
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Limpar o cenário ${st.cur}?</h2>
+  <p class="dtx">Isso tira ${esc(parts)} da grade. Não dá para desfazer. Os outros cenários continuam como estão.</p>
+  <div class="drow"><button type="button" class="btn" id="clc">Cancelar</button><button type="button" class="btn rm" id="clok">${icon('trash')}<span>Limpar tudo</span></button></div>`;
+  dlg.showModal();$('clc').focus();
+  $('clc').onclick=()=>dlg.close();
+  $('clok').onclick=()=>{dlg.close();doClear()};
+});
+$('copy').addEventListener('click',async()=>{
+  const ch=chosen().sort((a,b)=>a.t.s[0].d-b.t.s[0].d||a.t.s[0].a-b.t.s[0].a);
+  const txt=`Grade 2027.1 · cenário ${st.cur}\n`+ch.map(x=>`${x.c.code} ${x.c.name}${x.c.turmas.length>1?' ('+tl(x.t.l)+')':''} · ${slotTxt(x.t)}${x.t.per?' · '+PER[x.t.per]:''} · ${x.t.p}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);toast('Grade copiada')}catch(e){toast('Não foi possível copiar')}
+});
+
+// ---------- dialogs ----------
+const dlg=$('dlg');
+function showDlg(c){
+  const ti=sel()[c.code]??0,t=c.turmas[ti];
+  const others=busyAll().filter(x=>x.c!==c&&clash(t,x.t)).map(nameOf);
+  dlg.innerHTML=`<div style="color:var(${SRC[c.src].c});font-weight:700;font-size:13px">${esc(c.code)} · ${esc(SRC[c.src].n)} · ${esc(CAT[c.cat])}</div><h2>${esc(c.name)}</h2>
+  ${c.turmas.length>1?`<label for="dsel" style="font-size:13px;color:var(--mut)">Turma</label><select id="dsel">${c.turmas.map((u,i)=>`<option value="${i}"${i===ti?' selected':''}>${esc(tl(u.l))} · ${esc(u.p.slice(0,40))} · ${esc(slotTxt(u))}</option>`).join('')}</select>`:''}
+  <dl><dt>Horário</dt><dd>${esc(slotTxt(t))}</dd>${t.per?`<dt>Período</dt><dd>${esc(PER[t.per])}</dd>`:''}${c.start?`<dt>Início</dt><dd>${esc(c.start)}</dd>`:''}<dt>Docente</dt><dd>${esc(t.p)}</dd>${t.room?`<dt>Local</dt><dd>${esc(t.room)}</dd>`:''}${t.v?`<dt>Vagas</dt><dd>${esc(t.v)}</dd>`:''}${c.ano?`<dt>Ano</dt><dd>${esc(c.ano)}</dd>`:''}<dt>Créditos</dt><dd>${num(hrs(t))}</dd>${others.length?`<dt style="color:var(--bad)">Choque</dt><dd style="color:var(--bad)">${esc(others.join(', '))}</dd>`:''}</dl>
+  ${c.note?`<p style="font-size:13px;color:var(--mut);margin:0 0 8px">${esc(c.note)}</p>`:''}
+  ${emHTML(c)}
+  <div class="drow"><button class="btn rm" id="drm">${icon('x')}<span>Tirar da grade</span></button><button class="btn" id="dok">Fechar</button></div>`;
+  dlg.showModal();
+  const s=$('dsel');if(s)s.onchange=()=>{sel()[c.code]=+s.value;save();render();showDlg(c)};
+  $('drm').onclick=()=>{delete sel()[c.code];save();dlg.close();render()};
+  $('dok').onclick=()=>dlg.close();
+}
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function pbDlg(p){
+  const isNew=!p;p=p||{id:Date.now().toString(36),label:'',d:F.fit?[F.fit.d]:[],a:F.fit?F.fit.a:8*60,b:F.fit?F.fit.b:12*60};
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Horário pessoal · cenário ${st.cur}</div><h2>${isNew?'Bloquear horário':'Editar horário bloqueado'}</h2>
+  <form id="pbf" class="frm"><label for="pbl">Nome</label><input id="pbl" maxlength="40" placeholder="Trabalho, estágio, monitoria…" value="${esc(p.label)}">
+  <fieldset><legend>Dias</legend><div class="days">${DN.map((n,i)=>`<label><input type="checkbox" id="pbd${i}" value="${i}"${p.d.includes(i)?' checked':''}>${n.slice(0,3)}</label>`).join('')}</div></fieldset>
+  <div class="two"><div><label for="pba">Das</label><input id="pba" type="time" step="600" value="${hhmm(p.a)}"></div><div><label for="pbb">Até</label><input id="pbb" type="time" step="600" value="${hhmm(p.b)}"></div></div>
+  <p id="pberr" class="err" hidden></p>
+  <div class="drow">${isNew?'':'<button type="button" class="btn rm" id="pbdel">Excluir</button>'}<button type="button" class="btn" id="pbc">Cancelar</button><button class="btn pri" id="pbs">Salvar</button></div></form>`;
+  dlg.showModal();
+  $('pbc').onclick=()=>dlg.close();
+  if(!isNew)$('pbdel').onclick=()=>{st.pb[st.cur]=st.pb[st.cur].filter(x=>x.id!==p.id);save();dlg.close();render()};
+  $('pbf').onsubmit=e=>{e.preventDefault();
+    const d=DN.map((_,i)=>i).filter(i=>$('pbd'+i).checked),a=tm($('pba').value||'0'),b=tm($('pbb').value||'0'),er=$('pberr');
+    if(!d.length){er.textContent='Marque pelo menos um dia.';er.hidden=false;return}
+    if(!(b>a)){er.textContent='O horário final precisa ser depois do inicial.';er.hidden=false;return}
+    const np={id:p.id,label:$('pbl').value.trim(),d,a:Math.max(a,H0*60),b:Math.min(b,H1*60)};
+    st.pb[st.cur]=[...st.pb[st.cur].filter(x=>x.id!==p.id),np];F.fit=null;save();dlg.close();render();toast('Horário bloqueado');
+  };
+}
+$('pbB').addEventListener('click',()=>pbDlg(null));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+// ---------- calendar (.ics) ----------
+const enc=new TextEncoder();
+const ymd=t=>t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
+const isoD=s=>{const[y,m,d]=String(s).split('-').map(Number);return y&&m&&d?new Date(y,m-1,d):null};
+const dm=s=>{const[d,m]=s.trim().split('/').map(Number);return new Date(2027,m-1,d)};
+const hms=m=>String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00';
+const ie=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+const fold=l=>{let o='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>74){o+='\r\n ';n=1}o+=ch;n+=b}return o};
+function span(c,t,ga,gb){
+  if(t.per==='b1')return[new Date(2027,2,10),new Date(2027,4,5)];
+  if(t.per==='b2')return[new Date(2027,4,7),new Date(2027,5,25)];
+  if(c.start){const p=c.start.split(' a ');return[dm(p[0]),p[1]?dm(p[1]):gb]}
+  return[ga,gb];
+}
+function buildIcs(ga,gb,withPb){
+  const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),TZ='TZID=America/Sao_Paulo';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grade 2027.1 FAU//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+ie('Grade 2027.1 · Cenário '+st.cur),'X-WR-TIMEZONE:America/Sao_Paulo','BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:-03','END:STANDARD','END:VTIMEZONE'];
+  let n=0;
+  const ev=(uid,s,a,b,sum,loc,desc)=>{const f=new Date(a);while(f.getDay()!==s.d+1)f.setDate(f.getDate()+1);if(f>b)return;const u=new Date(b);u.setDate(u.getDate()+1);
+    L.push('BEGIN:VEVENT','UID:'+uid+'@grade2027-fau','DTSTAMP:'+stamp,`DTSTART;${TZ}:${ymd(f)}T${hms(s.a)}`,`DTEND;${TZ}:${ymd(f)}T${hms(s.b)}`,`RRULE:FREQ=WEEKLY;UNTIL=${ymd(u)}T025959Z`,'SUMMARY:'+ie(sum),...(loc?['LOCATION:'+ie(loc)]:[]),...(desc?['DESCRIPTION:'+ie(desc)]:[]),'END:VEVENT');n++};
+  chosen().forEach(({c,t})=>{const[a,b]=span(c,t,ga,gb);t.s.forEach((s,i)=>ev(`${c.code}-${t.l}-${i}-${st.cur}`.replace(/\s/g,''),s,a,b,c.code+' · '+c.name,t.room||(c.remote?'Remota':'FAU USP'),[t.p,c.turmas.length>1?'Turma '+t.l:'',t.per?PER[t.per]:'',c.note||''].filter(Boolean).join('\n')))});
+  if(withPb)st.pb[st.cur].forEach(p=>p.d.forEach(d=>ev(`pb-${p.id}-${d}-${st.cur}`,{d,a:p.a,b:p.b},ga,gb,p.label||'Horário pessoal','','')));
+  L.push('END:VCALENDAR');
+  return{txt:L.map(fold).join('\r\n')+'\r\n',n};
+}
+function calDlg(){
+  if(!chosen().length){toast('A grade está vazia');return}
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Levar para o Google Agenda</h2>
+  <p class="dtx">Gera um arquivo de calendário com cada aula repetindo toda semana. As disciplinas da pós começam na data de início delas; os MIP/MOP valem só no seu bimestre.</p>
+  <form id="calf" class="frm"><div class="two"><div><label for="cala">Início das aulas da graduação</label><input id="cala" type="date" value="${esc(st.cal.a)}"></div><div><label for="calb">Fim do semestre</label><input id="calb" type="date" value="${esc(st.cal.b)}"></div></div>
+  <p class="dtx" style="margin-top:4px">Confira essas duas datas no calendário escolar da USP: os documentos da alocação não trazem as datas da graduação.</p>
+  ${st.pb[st.cur].length?'<label class="chk"><input type="checkbox" id="calp"> Incluir os horários pessoais</label>':''}
+  <p id="calerr" class="err" hidden></p>
+  <div class="drow"><button type="button" class="btn" id="calc">Cancelar</button><button class="btn pri">${icon('down')}<span>Baixar arquivo .ics</span></button></div></form>
+  <p class="dtx" style="margin:14px 0 0">No Google Agenda (computador): engrenagem › Configurações › Importar e exportar › Importar. Dica: crie antes uma agenda só para a grade, assim dá para apagar tudo de uma vez.</p>`;
+  dlg.showModal();
+  $('calc').onclick=()=>dlg.close();
+  $('calf').onsubmit=async e=>{e.preventDefault();
+    const ga=isoD($('cala').value),gb=isoD($('calb').value),er=$('calerr');
+    if(!ga||!gb||gb<=ga){er.textContent='Confira as datas: o fim precisa ser depois do início.';er.hidden=false;return}
+    st.cal={a:$('cala').value,b:$('calb').value};save();
+    const{txt,n}=buildIcs(ga,gb,$('calp')&&$('calp').checked);
+    const fn=`grade-2027-1-cenario-${st.cur}.ics`,r=await trySave(fn,txt);
+    if(r){dlg.close();toast(n+' aulas semanais exportadas');return}if(r===false)return;
+    dlg.className='wide';
+    dlg.innerHTML=`<h2>Copie o calendário</h2><p class="dtx">Esta visualização não deixa baixar arquivos. Copie o texto abaixo, cole num editor de texto (Bloco de Notas, TextEdit em modo texto simples) e salve como <b>${esc(fn)}</b>. Depois importe esse arquivo no Google Agenda (Configurações → Importar e exportar). </p>
+    <div class="shot"><textarea id="icst" readonly></textarea></div>
+    <div class="drow"><button type="button" class="btn" id="icsc">Fechar</button><button type="button" class="btn pri" id="icscp">${icon('copy')}<span>Copiar texto</span></button></div>`;
+    $('icst').value=txt;$('icsc').onclick=()=>dlg.close();
+    $('icscp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Calendário copiado')}catch(e){$('icst').select();toast('Selecionado · use Copiar do sistema')}};
+  };
+}
+$('calB').addEventListener('click',calDlg);
+
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)};
+// ---------- PDF ----------
+const PC={au:'#2747d6',pau:'#0b8577',dg:'#c77800',pdg:'#7638c2',pb:'#6b7079'},BAD='#d01c1c';
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const tint=(h,k)=>rgb(h).map(v=>Math.round(v+(255-v)*k));
+const P=s=>String(s).replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+let jsp=null;
+const loadPdf=()=>window.jspdf?Promise.resolve(window.jspdf.jsPDF):jsp||(jsp=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='jspdf.umd.min.js';s.onload=()=>window.jspdf?ok(window.jspdf.jsPDF):ko();s.onerror=()=>{const c=document.createElement('script');c.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';c.onload=s.onload;c.onerror=()=>{jsp=null;ko()};document.head.appendChild(c)};document.head.appendChild(s)}));
+// draws each A4 page on a canvas in the page's own look, then puts the images in a PDF
+const PW=1123,PH=794,SC=2.5,INK='#16171b',MUT='#61646d',LINE='#d9dbe0';
+const fnt=(w,s,st)=>`${st||'normal'} ${w} ${s}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+function newPage(){const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=PH*SC;const x=cv.getContext('2d');x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.textBaseline='alphabetic';return{cv,x}}
+function wrap(x,t,w){const out=[];let ln='';for(const wd of String(t).split(/\s+/)){const tr=ln?ln+' '+wd:wd;if(x.measureText(tr).width<=w||!ln)ln=tr;else{out.push(ln);ln=wd}}if(ln)out.push(ln);return out}
+function rr(x,X,Y,W,H,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,W,H,r);else x.rect(X,Y,W,H)}
+const hexA=(h,k)=>'rgb('+tint(h,k).join(',')+')';
+function header(x,title,sub){
+  x.fillStyle=INK;x.font=fnt(800,30,'semi-expanded');x.fillText(title,40,72);
+  x.fillStyle=MUT;x.font=fnt(400,12);x.fillText(sub,40,92);
+}
+function stamp(x,cells,X,Y,W,H){
+  x.strokeStyle=INK;x.lineWidth=1.5;x.strokeRect(X,Y,W,H);
+  const cw=W/cells.length;
+  cells.forEach(([l,v,bad],i)=>{const cx=X+cw*i;if(i){x.lineWidth=1;x.beginPath();x.moveTo(cx,Y);x.lineTo(cx,Y+H);x.stroke()}
+    x.fillStyle=MUT;x.font=fnt(400,11);x.fillText(l,cx+12,Y+18);
+    x.fillStyle=bad?BAD:INK;x.font=fnt(700,22,'semi-expanded');x.fillText(v,cx+12,Y+H-11)});
+}
+function pageGrid(){
+  const ch=chosen(),items=layout(),{cv,x}=newPage();
+  const{nc,tot,busy}=stats();
+  const d=new Date(),today=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  header(x,'Grade 2027.1','FAU USP · 1º semestre · gerado em '+today);
+  stamp(x,[['Cenário',st.cur],['Disciplinas',String(ch.length)],['Créditos',tot.toLocaleString('pt-BR',{maximumFractionDigits:1})],['Dias ocupados',busy+' de 5'],['Em choque',String(nc),nc>0]],360,40,PW-400,58);
+  const h0=Math.min(8,...items.map(i=>Math.floor(i.s.a/60))),h1=Math.max(18,...items.map(i=>Math.ceil(i.s.b/60)));
+  const L=76,T=120,HD=28,R=PW-40,B=PH-56,cw=(R-L)/5,y0=T+HD,hh=(B-y0)/(h1-h0);
+  x.lineWidth=1;x.strokeStyle=LINE;
+  for(let h=h0;h<=h1;h++){const y=y0+(h-h0)*hh;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.fillStyle=MUT;x.font=fnt(400,10.5);x.textAlign='right';x.fillText(h+'h',L-8,y+4);x.textAlign='left'}
+  for(let i=0;i<=5;i++){x.beginPath();x.moveTo(L+cw*i,y0);x.lineTo(L+cw*i,B);x.stroke()}
+  x.fillStyle=INK;x.font=fnt(700,13,'semi-expanded');x.textAlign='center';DN.forEach((n,i)=>x.fillText(n,L+cw*i+cw/2,T+18));x.textAlign='left';
+  x.strokeStyle=INK;x.lineWidth=1.2;x.beginPath();x.moveTo(L,y0);x.lineTo(R,y0);x.stroke();
+  items.forEach(it=>{
+    const c=PC[it.c.src],w=cw/it.n,bx=L+it.s.d*cw+it.k*w+2,bw=w-4,by=y0+(it.s.a/60-h0)*hh+1.5,bh=(it.s.b-it.s.a)/60*hh-3;
+    x.save();rr(x,bx,by,bw,bh,5);x.clip();
+    x.fillStyle=hexA(c,.84);x.fillRect(bx,by,bw,bh);
+    if(it.cf){x.strokeStyle=hexA(BAD,.72);x.lineWidth=5;for(let k=-bh;k<bw;k+=12){x.beginPath();x.moveTo(bx+k,by+bh);x.lineTo(bx+k+bh,by);x.stroke()}}
+    x.fillStyle=c;x.fillRect(bx,by,3,bh);
+    const narrow=bw<90,tx=bx+8,tw=bw-12;let ty=by+15;const lim=by+bh-6;
+    x.fillStyle=c;x.font=fnt(700,narrow?10.5:12,'condensed');
+    x.fillText(it.pb?'Pessoal':it.c.code+(it.t.per?' · '+(it.t.per==='b1'?'1º bim':'2º bim'):''),tx,ty);ty+=narrow?13:15;
+    if(!it.pb&&it.t.p&&by+bh-ty>40){x.fillStyle=MUT;x.font=fnt(400,narrow?9.5:10.5,'condensed');let pt=profShort(it.t.p);while(pt.length>4&&x.measureText(pt).width>tw)pt=pt.slice(0,-2).trimEnd()+'…';if(x.measureText(pt).width>tw)pt=pt.slice(0,-1);x.fillText(pt.replace(/…+$/,'…'),tx,ty);ty+=narrow?12.5:14}
+    const ns=narrow?10:11.5,lh=ns*1.22;x.font=fnt(400,ns,'condensed');x.fillStyle=INK;
+    const meta=fm(it.s.a)+'–'+fm(it.s.b)+(it.t.room?' · '+it.t.room:''),hasMeta=lim-ty>lh*2;
+    for(const ln of wrap(x,it.c.name,tw)){if(ty>lim-(hasMeta?lh+2:0))break;x.fillText(ln,tx,ty);ty+=lh}
+    if(hasMeta){x.fillStyle=MUT;x.font=fnt(400,narrow?9.5:10.5,'condensed');x.fillText(wrap(x,meta,tw)[0],tx,lim)}
+    x.restore();
+    if(it.cf){x.strokeStyle=BAD;x.lineWidth=1.5;rr(x,bx,by,bw,bh,5);x.stroke()}
+  });
+  let lx=40;const ly=PH-26;x.font=fnt(400,11.5);
+  Object.entries(SRC).forEach(([k,v])=>{x.fillStyle=PC[k];rr(x,lx,ly-9,10,10,2);x.fill();x.fillStyle=MUT;x.fillText(v.n,lx+15,ly);lx+=x.measureText(v.n).width+34});
+  if(st.pb[st.cur].length){x.fillStyle=PC.pb;rr(x,lx,ly-9,10,10,2);x.fill();x.fillStyle=MUT;x.fillText('Horário pessoal',lx+15,ly);lx+=x.measureText('Horário pessoal').width+34}
+  if(nc){x.strokeStyle=BAD;x.lineWidth=1.5;rr(x,lx,ly-9,10,10,2);x.stroke();x.fillStyle=MUT;x.fillText('Choque de horário',lx+15,ly)}
+  x.textAlign='right';x.fillText('Grade 2027.1 FAU · ferramenta feita por aluno, não oficial',PW-40,ly);x.textAlign='left';
+  return cv;
+}
+function pagesList(){
+  const rows=chosen().sort((a,b)=>a.t.s[0].d-b.t.s[0].d||a.t.s[0].a-b.t.s[0].a);
+  const cols=[['Código',84],['Disciplina',272],['Turma',50],['Horário',176],['Créditos',62],['Docente',266],['Local',133]];
+  const out=[];let pg,x,y;
+  const start=()=>{pg=newPage();x=pg.x;out.push(pg.cv);header(x,'Disciplinas escolhidas','Cenário '+st.cur+' · grade 2027.1');y=128;let cx=40;x.fillStyle=MUT;x.font=fnt(600,11.5);cols.forEach(([t,w])=>{x.fillText(t,cx,y);cx+=w});y+=8;x.strokeStyle=INK;x.lineWidth=1.2;x.beginPath();x.moveTo(40,y);x.lineTo(PW-40,y);x.stroke();y+=20};
+  start();
+  rows.forEach(r=>{
+    const cells=[r.c.code,r.c.name,r.c.turmas.length>1?tl(r.t.l):'–',slotTxt(r.t)+(r.t.per?' ('+(r.t.per==='b1'?'1º':'2º')+' bim)':''),hrs(r.t).toLocaleString('pt-BR',{maximumFractionDigits:1}),r.t.p,r.t.room||'–'];
+    x.font=fnt(400,12.5);const wr=cells.map((v,i)=>wrap(x,v,cols[i][1]-14));const n=Math.max(...wr.map(a=>a.length)),rh=n*16;
+    if(y+rh>PH-40){start()}
+    let cx=40;
+    x.fillStyle=PC[r.c.src];x.fillRect(cx-10,y-12,3,rh);
+    wr.forEach((a,i)=>{x.font=i===0?fnt(700,12.5,'semi-expanded'):fnt(400,12.5);x.fillStyle=i===0?PC[r.c.src]:INK;a.forEach((ln,j)=>x.fillText(ln,cx,y+j*16));cx+=cols[i][1]});
+    y+=rh+2;x.strokeStyle=LINE;x.lineWidth=1;x.beginPath();x.moveTo(40,y-6);x.lineTo(PW-40,y-6);x.stroke();y+=14;
+  });
+  return out;
+}
+async function buildPdf(J){
+  const pages=[pageGrid(),...pagesList()];
+  const doc=new J({orientation:'landscape',unit:'mm',format:'a4',compress:true});
+  pages.forEach((cv,i)=>{if(i)doc.addPage();doc.addImage(cv.toDataURL('image/png'),'PNG',0,0,297,210,undefined,'FAST')});
+  return doc.output('arraybuffer');
+}
+// ---------- saving files ----------
+// On the open web: an ordinary browser download (Blob + <a download>).
+// Inside a Claude artifact (sandboxed, no download permission) the platform's "downloads" capability is used instead.
+// If neither works, the file is shown in a dialog to copy or save by hand.
+const MIME={pdf:'application/pdf',png:'image/png',ics:'text/calendar;charset=utf-8'};
+const webDl={save:async({filename,data})=>{
+  const ext=filename.split('.').pop(),blob=new Blob([data],{type:MIME[ext]||'application/octet-stream'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+const DLP=(async()=>{if(!window.claude?.use)return webDl;try{return await (window.claude.use('downloads')??null)}catch(e){return null}})();
+const getDl=()=>Promise.race([DLP,new Promise(r=>setTimeout(()=>r(null),4000))]);
+const fontsReady=async()=>{try{await Promise.all([fnt(400,12),fnt(700,12,'condensed'),fnt(400,12,'condensed'),fnt(800,30,'semi-expanded'),fnt(700,22,'semi-expanded'),fnt(600,12)].map(f=>document.fonts.load(f)))}catch(e){}};
+const cvBytes=cv=>new Promise((ok,ko)=>cv.toBlob(b=>b?b.arrayBuffer().then(a=>ok(new Uint8Array(a)),ko):ko(new Error('blob')),'image/png'));
+// returns true when saved, false when the viewer declined, null when this view cannot save
+async function trySave(filename,data){
+  const dl=await getDl();if(!dl)return null;
+  try{await dl.save({filename,data});return true}
+  catch(e){const c=e&&e.code;if(c==='declined'){toast('Download cancelado');return false}if(c==='rate_limited'){toast('Aguarde alguns segundos e tente de novo');return false}return null}
+}
+function showImages(cvs,why){
+  dlg.className='wide';
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Sua grade em imagem</h2>
+  <p class="dtx">${esc(why)} <b>No celular:</b> toque e segure a imagem e escolha salvar. <b>No computador:</b> clique com o botão direito e use “Salvar imagem como…”, ou copie e cole direto no WhatsApp.</p>
+  <div class="shot">${cvs.map((cv,i)=>`<figure><img alt="Grade do cenário ${st.cur}${cvs.length>1?', página '+(i+1):''}" src="${cv.toDataURL('image/png')}"><figcaption><span>${cvs.length>1?'Página '+(i+1)+' de '+cvs.length:'Grade'}</span><button type="button" class="btn" data-cp="${i}">${icon('copy')}<span>Copiar imagem</span></button></figcaption></figure>`).join('')}</div>
+  <div class="drow"><button type="button" class="btn pri" id="shok">Fechar</button></div>`;
+  dlg.showModal();$('shok').onclick=()=>dlg.close();
+  dlg.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{
+    try{const cv=cvs[+b.dataset.cp];await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>cv.toBlob(r,'image/png'))})]);toast('Imagem copiada · cole no WhatsApp ou onde quiser')}
+    catch(e){toast('Não deu para copiar · salve a imagem tocando nela')}});
+}
+dlg.addEventListener('close',()=>{dlg.className=''});
+let busyEx=false;
+async function exportRun(id,label,work){
+  if(busyEx)return;if(!chosen().length&&!st.pb[st.cur].length){toast('A grade está vazia');return}
+  busyEx=true;const b=$(id);setBtn(b,'down','Gerando…');b.classList.add('busy');
+  try{await fontsReady();await work()}
+  catch(e){toast('Não foi possível gerar o arquivo')}
+  finally{busyEx=false;b.classList.remove('busy');setBtn(b,id==='png'?'img':'down',label)}
+}
+$('pdf').addEventListener('click',()=>exportRun('pdf','Exportar PDF',async()=>{
+  const dl=await getDl();
+  if(dl){let J=null;try{J=await loadPdf()}catch(e){}
+    if(J){const r=await trySave(`grade-2027-1-cenario-${st.cur}.pdf`,await buildPdf(J));if(r){toast('PDF salvo');return}if(r===false)return}}
+  showImages([pageGrid(),...pagesList()],'Esta visualização não deixa baixar o PDF, então montamos as páginas como imagem.');
+}));
+$('png').addEventListener('click',()=>exportRun('png','Exportar PNG',async()=>{
+  const cv=pageGrid(),r=await trySave(`grade-2027-1-cenario-${st.cur}.png`,await cvBytes(cv));
+  if(r){toast('Imagem salva');return}if(r===false)return;
+  showImages([cv],'Esta visualização não deixa baixar arquivos direto.');
+}));
+// ---------- theme button placement (top of page on mobile) ----------
+{const mq=matchMedia('(max-width:820px)'),hr=document.querySelector('.hrow'),place=()=>{const b=$('thm');(mq.matches?$('thmM'):hr).appendChild(b)};place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)}
+// ---------- icons ----------
+const ICO={
+  down:'<g class="ar"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/></g><path d="M5 20h14"/>',
+  share:'<path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-2"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  cols:'<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>',
+  back:'<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  wand:'<path d="m4 20 11-11"/><path d="m13 7 2-2 4 4-2 2"/><path d="M8 3v3M6.5 4.5h3M19 14v3M17.5 15.5h3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+function setBtn(b,n,txt){b.innerHTML=icon(n)+'<span>'+esc(txt)+'</span>'}
+document.querySelectorAll('.btn[data-i]').forEach(b=>setBtn(b,b.dataset.i,b.textContent.trim()));
+// ---------- by year ----------
+const YRS={au:[['1','1º ano'],['2','2º ano'],['3','3º ano'],['4','4º ano'],['5a','5º ano · TFG I'],['5b','5º ano · TFG II e Estágio']],dg:[['1','1º ano'],['2','2º ano'],['3','3º ano'],['4','4º ano'],['5a','5º ano · TCC I'],['5b','5º ano · TCC II']]};
+const ALT={au2:['AUT0514','PHA0313']};
+const yearCodes=(src,y,alt)=>{const A=ALT[src+y],L=yearCodes0(src,y);return A?L.filter(c=>!A.includes(c)||c===(alt||A[0])):L};
+const yearCodes0=(src,y)=>y==='5a'?(src==='au'?['1601101']:['1610042']):y==='5b'?(src==='au'?['1601102','1601112']:['1610044']):C.filter(c=>c.src===src&&c.cat==='ob'&&c.ano===y+'º ano').map(c=>c.code);
+function yearPlan(src,y,replace,alt){
+  const base=replace?pblocks():busyAll(),S=replace?{}:sel(),plan=[];
+  for(const code of yearCodes(src,y,alt)){const c=byCode[code];
+    if(code in S){plan.push({c,ti:S[code],had:1});continue}
+    const taken=[...base,...plan.map(p=>({c:p.c,t:p.c.turmas[p.ti]}))];
+    let ti=c.turmas.findIndex(t=>!taken.some(x=>clash(t,x.t)));
+    plan.push({c,ti:ti<0?0:ti,cl:ti<0});
+  }
+  return plan;
+}
+function yearDlg(){
+  const pv=st.yr||{src:'au',y:'1'},has=Object.keys(sel()).length>0;
+  dlg.innerHTML=`<div style="color:var(--mut);font-weight:700;font-size:13px">Cenário ${st.cur}</div><h2>Montar pelo ano</h2>
+  <p class="dtx">Coloca na grade as obrigatórias do seu ano, já escolhendo turmas que não chocam entre si. Depois é só trocar de turma clicando no bloco e completar com optativas.</p>
+  <form id="yrf" class="frm"><div class="two"><div><label for="yrs">Curso</label><select id="yrs"><option value="au">Arquitetura e Urbanismo</option><option value="dg">Design</option></select></div>
+  <div><label for="yry">Ano</label><select id="yry"></select></div></div>
+  <div id="yraw" hidden><label for="yra">Escolha uma das duas (a matrícula é numa só)</label><select id="yra"></select></div>
+  ${has?`<label class="chk"><input type="checkbox" id="yrr"> Limpar as disciplinas do cenário ${st.cur} antes</label>`:''}
+  <ul class="yl" id="yrl"></ul>
+  <div class="drow"><button type="button" class="btn" id="yrc">Cancelar</button><button class="btn pri" id="yrok">Adicionar</button></div></form>`;
+  const S$=$('yrs'),Y$=$('yry');S$.value=pv.src;
+  const fillY=keep=>{Y$.innerHTML=YRS[S$.value].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');if(keep&&YRS[S$.value].some(o=>o[0]===pv.y))Y$.value=pv.y};
+  const A$=$('yra'),altOf=()=>ALT[S$.value+Y$.value]?A$.value:null;
+  const fillA=()=>{const A=ALT[S$.value+Y$.value];$('yraw').hidden=!A;if(A){const cur=A.find(c=>c in sel())||(pv.alt&&A.includes(pv.alt)?pv.alt:A[0]);A$.innerHTML=A.map(c=>`<option value="${c}">${esc(c)} · ${esc(byCode[c].name)}</option>`).join('');A$.value=cur}};
+  const draw=()=>{const plan=yearPlan(S$.value,Y$.value,$('yrr')&&$('yrr').checked,altOf());const n=plan.filter(p=>!p.had).length;
+    $('yrl').innerHTML=plan.map(p=>{const t=p.c.turmas[p.ti];return`<li class="${p.cl?'x':''}${p.had?' in':''}" style="--c:var(${SRC[p.c.src].c})"><b>${esc(p.c.code)}</b><span>${esc(p.c.name)}</span><small>${p.had?'Já está na grade':`${p.c.turmas.length>1?esc(tl(t.l))+' · ':''}${esc(slotTxt(t))}${p.cl?' · choca com a grade':''}`}</small></li>`}).join('')||'<li><span>Nenhuma obrigatória encontrada.</span></li>';
+    setBtn($('yrok'),'plus',n?`Adicionar ${n} disciplina${n>1?'s':''}`:'Nada a adicionar');$('yrok').disabled=!n};
+  fillY(true);fillA();draw();
+  S$.onchange=()=>{fillY(false);fillA();draw()};Y$.onchange=()=>{fillA();draw()};A$.onchange=draw;if($('yrr'))$('yrr').onchange=draw;
+  dlg.showModal();
+  $('yrc').onclick=()=>dlg.close();
+  $('yrf').onsubmit=e=>{e.preventDefault();const rp=$('yrr')&&$('yrr').checked,plan=yearPlan(S$.value,Y$.value,rp,altOf());
+    if(rp)st.sc[st.cur]={};plan.forEach(p=>{if(!p.had)sel()[p.c.code]=p.ti});
+    st.yr={src:S$.value,y:Y$.value,alt:altOf()||pv.alt};F.fit=null;save();dlg.close();render();
+    toast(plan.filter(p=>!p.had).length+' obrigatórias na grade · clique num bloco para trocar a turma')};
+}
+$('yrB').addEventListener('click',yearDlg);
+
+// ---------- theme ----------
+const RT=document.documentElement,MQ=matchMedia('(prefers-color-scheme: dark)');
+const curTheme=()=>RT.dataset.theme==='dark'||RT.dataset.theme==='light'?RT.dataset.theme:(MQ.matches?'dark':'light');
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+function drawTheme(){const d=curTheme()==='dark',b=$('thm');b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');b.title=b.getAttribute('aria-label')}
+$('thm').addEventListener('click',()=>{const n=curTheme()==='dark'?'light':'dark';RT.dataset.theme=n;try{localStorage.setItem('grade2027_theme',n)}catch(e){}drawTheme()});
+MQ.addEventListener?.('change',drawTheme);
+new MutationObserver(drawTheme).observe(RT,{attributes:true,attributeFilter:['data-theme']});
+drawTheme();
+function render(){drawStamp();drawSheet();renderList()}
+let rw;const ro=new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(drawSheet,80)});ro.observe(document.body);
+render();
+}
+</script>
+</body>
+</html>
