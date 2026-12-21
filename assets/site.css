@@ -90,3 +90,9 @@ h2{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mut);
 .drw.open .drw-t .go{transform:rotate(90deg);color:var(--ink)}
 .drw.open .drw-t:hover .go{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){.drw-p,.drw .drw-t .go{transition:none}}
+.drw-l{list-style:none;margin:0;padding:0 0 14px}
+.drw-l li+li{border-top:1px solid var(--line)}
+.drw-i .drw-l a{display:flex;align-items:baseline;gap:12px;padding:12px 0;text-decoration:none;color:var(--ink);font-size:16px;font-weight:300}
+.drw-l .k{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;letter-spacing:.06em;width:34px;flex:none}
+.drw-l .go{margin-left:auto;color:var(--line);transition:transform .15s,color .15s}
+.drw-l a:hover .go{color:var(--ink);transform:translateX(3px)}

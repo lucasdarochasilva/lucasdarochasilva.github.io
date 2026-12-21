@@ -11,13 +11,13 @@
   draw();
 })();
 
-// Início: "Sobre" abre uma gaveta ali mesmo (o link /sobre/ continua valendo sem JavaScript e nas outras páginas).
+// Início: "Sobre" e "Projetos" abrem gavetas ali mesmo (os links /sobre/ e /projetos/ continuam valendo sem JavaScript e nas outras páginas).
 (()=>{
-  const li=document.querySelector('.drw'); if(!li) return;
-  const t=li.querySelector('.drw-t'), p=li.querySelector('.drw-p');
-  const set=o=>{li.classList.toggle('open',o);t.setAttribute('aria-expanded',o);p.hidden=false;p.inert=!o;try{history.replaceState(null,'',o?'#sobre':location.pathname)}catch(e){}};
-  p.hidden=false; p.inert=true;
-  t.addEventListener('click',e=>{e.preventDefault();set(!li.classList.contains('open'))});
-  document.querySelectorAll('.nav a[href="/sobre/"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(true);t.focus({preventScroll:true});li.scrollIntoView({block:'nearest',behavior:'smooth'})}));
-  if(location.hash==='#sobre') set(true);
+  const all=[...document.querySelectorAll('.drw')]; if(!all.length) return;
+  const set=(li,o)=>{const t=li.querySelector('.drw-t'),p=li.querySelector('.drw-p');li.classList.toggle('open',o);t.setAttribute('aria-expanded',o);p.hidden=false;p.inert=!o;const op=all.find(x=>x.classList.contains('open'));try{history.replaceState(null,'',op?'#'+op.id:location.pathname)}catch(e){}};
+  all.forEach(li=>{const t=li.querySelector('.drw-t'),p=li.querySelector('.drw-p');p.hidden=false;p.inert=true;
+    t.addEventListener('click',e=>{e.preventDefault();set(li,!li.classList.contains('open'))});
+    document.querySelectorAll('.nav a[href="'+t.getAttribute('href')+'"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();set(li,true);t.focus({preventScroll:true});li.scrollIntoView({block:'nearest',behavior:'smooth'})}));
+    if(location.hash==='#'+li.id) set(li,true);
+  });
 })();
