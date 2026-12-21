@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-title-en="Year Map 2027 · Lucas da Rocha Silva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year Map 2027 · Lucas da Rocha Silva</title>
+<meta name="description" content="Ferramenta para planejar o ano por metas: purpose, vision, ONE Thing, ciclos de 12 semanas e tiny habits, com linha do tempo navegável. Tudo fica só no seu navegador." data-content-en="A tool to plan your year by goals: purpose, vision, ONE Thing, 12-week cycles and tiny habits, with a navigable timeline. Everything stays in your browser.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Year Map 2027 · Lucas da Rocha Silva">
+<meta property="og:description" content="Planeje o ano por metas, com linha do tempo do ano aos dias.">
+<meta property="og:url" content="https://lucasdarochasilva.github.io/projetos/year-map/2027/">
+<meta property="og:image" content="https://lucasdarochasilva.github.io/og-year-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lucasdarochasilva.github.io/projetos/year-map/2027/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>try{const r=document.documentElement,t=localStorage.getItem('grade2027_theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('site_lang')==='en'){r.dataset.lang='en';r.lang='en'}}catch(e){}</script>
+<style>
+/* Year Map · estilo da ferramenta, sobre o site.css (mesma linguagem: linhas finas, cantos retos, texto pequeno) */
+.wrap.wide{max-width:1200px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- linha do tempo ---------- */
+.tlw{margin:0 0 56px}
+.tlhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}
+.tlcrumb{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tlcrumb button{all:unset;cursor:pointer}
+.tlcrumb button:hover{color:var(--ink)}
+.tlcrumb .cur{color:var(--ink)}
+.tlcrumb .open{font-size:12px;color:var(--ac);margin-left:6px}
+.tlctl{display:flex;border:1px solid var(--line)}
+.tlctl button{font:inherit;font-size:12px;border:0;border-right:1px solid var(--line);background:none;color:var(--mut);height:30px;min-width:34px;padding:0 11px;cursor:pointer;letter-spacing:.02em}
+.tlctl button:last-child{border-right:0}
+.tlctl button:hover:not([disabled]){color:var(--ink);background:var(--soft)}
+.tlctl button[disabled]{opacity:.35;cursor:default}
+.tlctl button[aria-pressed=true]{color:var(--ink);font-weight:500}
+.tl{display:grid;grid-template-columns:92px 1fr;border-top:1px solid var(--ink)}
+.tlgut>div{display:flex;align-items:center;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlplot{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tlplot.drag{cursor:grabbing}
+.tlplot .ln{position:absolute;left:0;right:0;border-bottom:1px solid var(--line);pointer-events:none}
+.tlplot .e{position:absolute;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11px;line-height:1.3;padding:0 6px;display:flex;align-items:center;gap:6px}
+.tlplot .mo{border-left:1px solid var(--line);color:var(--mut);letter-spacing:.04em}
+.tlplot .cy{background:var(--soft);border-left:1px solid var(--ink);color:var(--ink);cursor:zoom-in}
+.tlplot .cy.on{background:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+.tlplot .c13{background:repeating-linear-gradient(135deg,var(--line) 0 1px,transparent 1px 6px);border-left:1px solid var(--line);color:var(--mut);cursor:zoom-in}
+.tlplot .wk{border-left:1px solid var(--line);color:var(--mut);cursor:zoom-in;justify-content:flex-start}
+.tlplot .wk.sel{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+.tlplot .wk.hit{color:var(--bg)}
+.tlplot .dy{border-left:1px solid var(--line);color:var(--ink);flex-direction:column;align-items:flex-start;justify-content:center;gap:0;white-space:normal;padding:2px 6px}
+.tlplot .dy small{font-size:11px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tlplot .dy.we{color:var(--mut)}
+.tlplot .go{border-left:2px solid var(--ink);color:var(--ink);align-items:flex-start;padding-top:4px;flex-direction:column;gap:2px;cursor:pointer}
+.tlplot .go i{font-style:normal;color:var(--mut);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tlplot .go.empty{border-left-color:var(--line);color:var(--mut)}
+.tlplot .tt{gap:14px;padding:0 6px;z-index:1}
+.tlplot .tt button{all:unset;cursor:pointer;font-size:11px;color:var(--mut);white-space:nowrap}
+.tlplot .tt button:hover{color:var(--ink)}
+.tlplot .tt button.ok{color:var(--ink)}
+.tlplot .tk{position:absolute;height:3px;background:var(--line);pointer-events:none}
+.tlplot .tk b{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.tlplot .tk.hit b{background:var(--ac)}
+.tlplot .now{position:absolute;top:0;bottom:0;width:1px;background:var(--ac);pointer-events:none}
+.tlplot .now span{position:absolute;top:3px;left:4px;font-size:10px;color:var(--ac);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tlplot .pre{position:absolute;top:4px;left:8px;font-size:10px;color:var(--ac);letter-spacing:.1em;text-transform:uppercase;pointer-events:none;background:var(--bg);padding:0 4px}
+.tlhint{font-size:11.5px;color:var(--mut);margin:8px 0 0}
+
+/* ---------- abas e painel ---------- */
+.app{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start}
+.side{position:sticky;top:20px}
+.tabs{list-style:none;margin:0;padding:0}
+.tabs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;width:100%;padding:7px 0;cursor:pointer;font-size:13.5px;color:var(--mut)}
+.tabs button .k{font-variant-numeric:tabular-nums;font-size:11px;padding-top:2px;letter-spacing:.04em}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true] .k::before{content:"";display:inline-block;width:10px;height:1px;background:var(--ink);vertical-align:middle;margin-right:4px;margin-left:-14px}
+.side .mini{margin-top:28px;font-size:12px;color:var(--mut);line-height:1.6}
+.side .mini b{color:var(--ink)}
+.pane h2:first-child{margin-top:0}
+.lead{color:var(--mut);margin:0 0 22px;max-width:70ch;font-size:14px}
+.lead i{font-style:italic}
+.book{display:inline-block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-right:8px;font-weight:400;font-style:normal;vertical-align:1px}
+.card{border-top:1px solid var(--line);padding:20px 0 8px;margin-bottom:12px}
+.card.ink{border-top-color:var(--ink)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px}
+label.f{display:block;font-size:10.5px;color:var(--mut);margin:16px 0 2px;font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=number],select{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 0}
+textarea{width:100%;font:inherit;font-size:14.5px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:0;padding:9px 11px;min-height:60px;resize:vertical;line-height:1.55}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mut) 65%,var(--bg))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>input[type=text]{flex:1}
+.btn{font:inherit;font-size:12.5px;height:34px;padding:0 15px;border-radius:0;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:.02em}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri:hover{opacity:.85}
+.btn.sm{height:28px;font-size:12px;padding:0 10px}
+.btn.ghost{border-color:transparent;color:var(--mut);padding:0 4px}
+.btn.ghost:hover{color:var(--ink)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.x{font:inherit;border:0;background:none;color:var(--mut);cursor:pointer;font-size:17px;line-height:1;padding:4px 6px;font-weight:300}
+.x:hover{color:var(--ink)}
+.hint{font-size:12.5px;color:var(--mut);margin:8px 0 0;max-width:70ch}
+.hint b{color:var(--ink)}
+.tlhint .coarse{display:none}@media(pointer:coarse){.tlhint .fine{display:none}.tlhint .coarse{display:inline}}
+.warn{border-left:2px solid #c0392b;padding:8px 0 8px 16px;margin:0 0 28px;font-size:13.5px}
+.lnk{all:unset;cursor:pointer;color:var(--ac);text-decoration:underline;text-underline-offset:3px}
+.tip{border-left:1px solid var(--ac);padding:2px 0 2px 16px;font-size:13.5px;margin:0 0 28px;max-width:78ch;color:var(--mut)}
+.tip b{color:var(--ink)}
+.empty{color:var(--mut);font-size:13px;padding:16px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);flex-wrap:wrap}
+.seg button{font:inherit;font-size:12.5px;border:0;background:none;color:var(--mut);padding:6px 13px;cursor:pointer;border-right:1px solid var(--line);text-align:left}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button small{display:block;font-size:10.5px;opacity:.75}
+/* escada */
+.ladder{border-top:1px solid var(--ink)}
+.ladder .r{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+.ladder .r .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--mut)}
+.ladder .r .v{font-size:14.5px}
+.ladder .r .v.none{color:var(--mut);font-size:13px}
+.ladder .r.now .l{color:var(--ac)}
+.ladder .r input{border-bottom:0;font-weight:400}
+/* passos */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps .ck{font-size:11px;color:var(--mut)}
+.steps li.ok .ck{color:var(--ac)}
+.steps li.ok .t{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+/* checks */
+.chk{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.chk input[type=checkbox]{width:15px;height:15px;margin:3px 0 0;accent-color:var(--ink)}
+.chk.done .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.chk .meta{font-size:11px;color:var(--mut)}
+.score{display:flex;align-items:baseline;gap:12px}
+.score b{font-size:40px;line-height:1;letter-spacing:-.03em;font-weight:300;font-variant-numeric:tabular-nums}
+.score.hit b{color:var(--ac)}
+.bar85{position:relative;height:2px;background:var(--line);margin:14px 0 4px}
+.bar85 i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar85.hit i{background:var(--ac)}
+.bar85 s{position:absolute;top:-4px;bottom:-4px;left:85%;width:1px;background:var(--mut)}
+.goalhdr{display:flex;gap:10px;align-items:center;margin:18px 0 2px;font-size:10.5px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase}
+.goalhdr::after{content:"";flex:1;height:1px;background:var(--line)}
+/* hábitos */
+.habit{border-top:1px solid var(--line);padding:18px 0 14px}
+.habit .rec{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 26px;font-size:14.5px}
+.habit .rec span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.habit .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.days{display:flex;gap:2px;flex-wrap:wrap;margin-top:12px}
+.days button{width:24px;height:28px;border:1px solid var(--line);background:none;cursor:pointer;font:inherit;font-size:9.5px;color:var(--mut);padding:0;display:grid;place-items:center;line-height:1}
+.days button.l1{background:color-mix(in srgb,var(--ac) 28%,var(--bg));border-color:transparent;color:var(--ink)}
+.days button.l2{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.days button.today{border-color:var(--ink)}
+.dobtn{display:flex;gap:4px}
+.dobtn .btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pill{display:inline-block;font-size:11px;color:var(--mut);border:1px solid var(--line);padding:0 7px}
+.pill.ac{border-color:var(--ac);color:var(--ac)}
+.diag{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:13.5px}
+.diag ol{margin:8px 0 12px;padding-left:20px}
+.diag li{margin-bottom:6px}
+.anc{font-size:13.5px;color:var(--mut)}
+.anc b{color:var(--ink);font-weight:400}
+/* mapa de foco */
+.fmapw{display:grid;grid-template-columns:1fr 260px;gap:28px}
+.fmap{position:relative;aspect-ratio:1/1;max-height:560px;border:1px solid var(--ink);background:linear-gradient(to right,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(to bottom,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px));touch-action:none;user-select:none}
+.fmap .gold{position:absolute;left:50%;top:0;right:0;bottom:50%;background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.fmap .ax{position:absolute;font-size:9.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;pointer-events:none}
+.fmap .chip{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:40%;font-size:12px;line-height:1.3;padding:5px 8px;border:1px solid var(--ink);background:var(--bg);cursor:grab}
+.fmap .chip.g{border-color:var(--ac);color:var(--ac)}
+.fmap .chip:active{cursor:grabbing}
+.fmap .chip .ty{display:block;font-size:9px;margin:0}
+.tray .it{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ty{font-size:9.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin-right:4px}
+/* roda */
+.wheel{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:center}
+.wheel svg{width:100%;height:auto}
+.sl{display:grid;grid-template-columns:150px 1fr 26px;gap:12px;align-items:center;padding:4px 0;font-size:13.5px}
+.sl input{accent-color:var(--ink)}
+.sl b{text-align:right;font-variant-numeric:tabular-nums;font-weight:400}
+.cyc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cyc .card{margin:0;cursor:pointer}
+.cyc .card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.cyc .card.now{border-top-color:var(--ac)}
+.cyc small{color:var(--mut);display:block;font-size:12px}
+.cyc ul{margin:10px 0 0;padding-left:16px;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 20px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sub{display:flex;gap:4px 22px;flex-wrap:wrap;margin-bottom:28px;font-size:13.5px}
+.sub button{all:unset;cursor:pointer;color:var(--mut);padding-bottom:3px;border-bottom:1px solid transparent}
+.sub button:hover{color:var(--ink)}
+.sub button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.weeknav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.weeknav select{width:auto;border:1px solid var(--line);padding:5px 10px;font-size:13px}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr;gap:22px}
+  .side{position:static}
+  .tabs{display:flex;overflow-x:auto;gap:18px;border-bottom:1px solid var(--line)}
+  .tabs li{flex:none}
+  .tabs button{grid-template-columns:auto auto;gap:4px;padding:8px 0}
+  .tabs button[aria-selected=true]{border-bottom:1px solid var(--ink)}
+  .tabs button[aria-selected=true] .k::before{display:none}
+  .side .mini{display:none}
+  .grid2,.grid3,.fmapw,.wheel{grid-template-columns:1fr}
+  .cyc{grid-template-columns:1fr 1fr}
+  .ladder .r{grid-template-columns:96px 1fr}
+  #swIn{flex-basis:100%}
+  .fmap .chip{font-size:11px;max-width:46%;padding:4px 6px}
+  .tl{grid-template-columns:64px 1fr}
+  .tlgut>div{font-size:9px;letter-spacing:.08em}
+  .habit .rec{grid-template-columns:1fr}
+}
+@media print{
+  .bar,.crumb,.side,.foot,.btn,.x,.toast,.tlctl,.tlhint{display:none!important}
+  .app{display:block}.wrap.wide{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+<header class="bar"><a class="home" href="/">Lucas da Rocha Silva</a><nav class="nav" aria-label="Seções" data-aria-label-en="Sections"><a href="/sobre/"><span lang="pt">sobre</span><span lang="en">about</span></a><a href="/projetos/" aria-current="page"><span lang="pt">projetos</span><span lang="en">projects</span></a><button class="thm" id="thm" type="button"></button><span class="lng" role="group" aria-label="Idioma" data-aria-label-en="Language"><button type="button" data-setlang="pt" lang="pt-BR">PT</button><button type="button" data-setlang="en" lang="en-US">EN</button></span></nav></header>
+<nav class="crumb" aria-label="Você está em" data-aria-label-en="You are here"><a href="/"><span lang="pt">Início</span><span lang="en">Home</span></a><span>›</span><a href="/projetos/"><span lang="pt">Projetos</span><span lang="en">Projects</span></a><span>›</span><a href="/projetos/year-map/">Year Map</a><span>›</span><b>2027</b></nav>
+<main>
+<section class="stamp"><div class="t"><h1>Year Map 2027</h1><p><span lang="pt">Do purpose ao hábito de hoje: vision por área da vida, uma ONE Thing por nível, quatro ciclos de 12 semanas e tiny habits. Tudo fica salvo só neste navegador.</span><span lang="en">From purpose to today’s habit: vision by life area, one ONE Thing per level, four 12-week cycles and tiny habits. Everything is saved only in this browser.</span></p></div><div class="n"><span lang="pt">Prancha</span><span lang="en">Sheet</span><b>02.2</b></div></section>
+
+<section class="tlw" aria-label="Linha do tempo do ano" data-aria-label-en="Year timeline">
+  <div class="tlhead"><div class="tlcrumb" id="tlCrumb"></div><div class="tlctl" id="tlCtl"></div></div>
+  <div class="tl"><div class="tlgut" id="tlGut"></div><div class="tlplot" id="tlPlot"></div></div>
+  <p class="tlhint"><span class="fine"><span lang="pt">Clique num ciclo ou numa semana para aproximar. Arraste para os lados para andar no tempo; use a pinça do trackpad (ou Ctrl + roda) para dar zoom.</span><span lang="en">Click a cycle or a week to zoom in. Drag sideways to move through time; pinch on the trackpad (or Ctrl + scroll) to zoom.</span></span><span class="coarse"><span lang="pt">Toque num ciclo ou numa semana para aproximar. Use os botões Ano, Ciclo e Semana para mudar a escala, e ‹ › para andar no tempo.</span><span lang="en">Tap a cycle or a week to zoom in. Use the Year, Cycle and Week buttons to change the scale, and ‹ › to move through time.</span></span></p>
+</section>
+
+<div class="warn" id="saveWarn" role="alert" hidden><span lang="pt"><b>Não foi possível salvar neste navegador.</b> Pode ser uma aba anônima ou a memória cheia. O que você escrever agora some ao fechar a página:</span><span lang="en"><b>Could not save in this browser.</b> It may be a private window or full storage. Whatever you write now will be lost when you close the page:</span> <button class="lnk" data-a="export"><span lang="pt">exporte uma cópia</span><span lang="en">export a copy</span></button>.</div>
+
+<div class="app">
+  <aside class="side"><ul class="tabs" id="tabs" role="tablist"></ul><div class="mini" id="mini"></div></aside>
+  <section class="pane" id="pane" aria-live="polite"></section>
+</div>
+</main>
+<footer class="foot"><span><span lang="pt">Baseado em <i>The ONE Thing</i>, <i>The 12 Week Year</i>, <i>Atomic Habits</i> e <i>Tiny Habits</i>. Ferramenta pessoal, sem vínculo com os autores.</span><span lang="en">Based on <i>The ONE Thing</i>, <i>The 12 Week Year</i>, <i>Atomic Habits</i> and <i>Tiny Habits</i>. A personal tool, not affiliated with the authors.</span></span><span><span lang="pt">Seus dados não saem do navegador.</span><span lang="en">Your data never leaves your browser.</span></span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/lang.js"></script>
+<script src="/assets/site.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
