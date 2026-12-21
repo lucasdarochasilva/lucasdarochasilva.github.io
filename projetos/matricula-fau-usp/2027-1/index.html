@@ -11,7 +11,7 @@
 <meta property="og:description" content="Monte sua grade do 1º semestre de 2027 da FAU USP: AU, Design e pós. Choques, cenários e exportação em PDF, PNG e Google Agenda.">
 <meta property="og:url" content="https://lucasdarochasilva.github.io/projetos/matricula-fau-usp/2027-1/">
 <link rel="canonical" href="https://lucasdarochasilva.github.io/projetos/matricula-fau-usp/2027-1/">
-<meta property="og:image" content="https://lucasdarochasilva.github.io/og.png">
+<meta property="og:image" content="https://lucasdarochasilva.github.io/og-grade.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
    COR branco e grafite; um tom discreto por curso (AU, Pós-AU, Design, Pós-Design); vermelho só para choques
    TIPO Inter 300–500, a mesma do site
    LAYOUT laptop: catálogo à esquerda (360px), folha à direita; celular: título, folha, depois catálogo */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#1a1a1a,#e8e8e6);--mut:light-dark(#828282,#8a8a88);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f6f6f5,#191919);--au:light-dark(#2f55c8,#8eaaf5);--pau:light-dark(#1f7a6c,#5cc4b2);--dg:light-dark(#b0761a,#e0aa55);--pdg:light-dark(#6b4bb0,#b39af0);--bad:light-dark(#c0392b,#ff6b5e);--pb:light-dark(#7c7c7c,#9a9a9a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#1a1a1a,#e8e8e6);--mut:light-dark(#6b6b6b,#8a8a88);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f6f6f5,#191919);--au:light-dark(#2f55c8,#8eaaf5);--pau:light-dark(#1f7a6c,#5cc4b2);--dg:light-dark(#b0761a,#e0aa55);--pdg:light-dark(#6b4bb0,#b39af0);--bad:light-dark(#c0392b,#ff6b5e);--pb:light-dark(#7c7c7c,#9a9a9a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -186,7 +186,7 @@ dialog.wide{max-width:min(760px,94vw)}
   <div class="top">
     <div class="hrow"><h1>Disciplinas 2027.1</h1><button class="thm" id="thm" type="button"></button></div>
     <p class="sub">Clique para pôr na grade · clique num horário vazio da grade para ver o que cabe ali</p>
-    <input id="q" type="search" placeholder="Buscar código, nome ou docente" autocomplete="off">
+    <input id="q" type="search" aria-label="Buscar disciplinas por código, nome ou docente" placeholder="Buscar código, nome ou docente" autocomplete="off">
     <div class="chips" id="srcF"></div>
     <div class="chips" id="dayF"></div>
     <div class="chips" id="moreF"></div>
@@ -215,7 +215,7 @@ dialog.wide{max-width:min(760px,94vw)}
   <div class="sheet" id="sheet"></div>
   <div class="cmp" id="cmp" hidden></div>
   <p class="notes">Fontes: alocação da graduação AU (planilha, 1º sem 2027), alocação da graduação em Design (CoC 09/11/2026), quadros da pós AU e Design (atualizados em 19/11/2026). MIP/MOP do Design acontecem quarta e sexta, em um bimestre (1º: 10/mar–5/mai, 2º: 7/mai–25/jun); só há choque entre eles se forem do mesmo bimestre. AUH1301 (optativa de terça) foi cancelada e não aparece. Salas: reservas.fau.usp.br. A escolha fica salva só neste navegador.</p>
-  <p class="notes">Ferramenta feita por aluno, <b>não oficial</b> da USP ou da FAU. Os horários vêm das alocações divulgadas e podem mudar: a matrícula vale pelo que está no Júpiter. Achou um erro? Avise quem te mandou o link. Outros semestres e o que é esta ferramenta: <a href="/projetos/matricula-fau-usp/">Matrícula FAU-USP</a>.</p>
+  <p class="notes">Ferramenta feita por aluno, <b>não oficial</b> da USP ou da FAU. Os horários vêm das alocações divulgadas e podem mudar: a matrícula vale pelo que está no Júpiter. <a href="mailto:lucasdrs.arq@gmail.com?subject=Grade%202027.1%20FAU%3A%20erro">Achou um erro? Escreva para mim</a>. Outros semestres e o que é esta ferramenta: <a href="/projetos/matricula-fau-usp/">Matrícula FAU-USP</a>.</p>
 </main>
 </div>
 <dialog id="dlg"></dialog>
@@ -648,7 +648,7 @@ const P=s=>String(s).replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/
 let jsp=null;
 const loadPdf=()=>window.jspdf?Promise.resolve(window.jspdf.jsPDF):jsp||(jsp=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='/jspdf.umd.min.js';s.onload=()=>window.jspdf?ok(window.jspdf.jsPDF):ko();s.onerror=()=>{const c=document.createElement('script');c.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';c.onload=s.onload;c.onerror=()=>{jsp=null;ko()};document.head.appendChild(c)};document.head.appendChild(s)}));
 // draws each A4 page on a canvas in the page's own look, then puts the images in a PDF
-const PW=1123,PH=794,SC=2.5,INK='#1a1a1a',MUT='#828282',LINE='#e4e4e4';
+const PW=1123,PH=794,SC=2.5,INK='#1a1a1a',MUT='#6b6b6b',LINE='#e4e4e4';
 // Inter, como no site: títulos grandes leves, rótulos em 500, texto em 400 (o 3º argumento antigo, largura da Archivo, é ignorado)
 const fnt=(w,s)=>`normal ${typeof s==='number'&&s>=20?300:w>=600?500:400} ${s}px Inter, "Helvetica Neue", Arial, sans-serif`;
 function newPage(){const cv=document.createElement('canvas');cv.width=PW*SC;cv.height=PH*SC;const x=cv.getContext('2d');x.scale(SC,SC);x.fillStyle='#fff';x.fillRect(0,0,PW,PH);x.textBaseline='alphabetic';return{cv,x}}
