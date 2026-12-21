@@ -96,3 +96,15 @@ h2{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--mut);
 .drw-l .k{font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;letter-spacing:.06em;width:34px;flex:none}
 .drw-l .go{margin-left:auto;color:var(--line);transition:transform .15s,color .15s}
 .drw-l a:hover .go{color:var(--ink);transform:translateX(3px)}
+.drw-i h3{margin:6px 0 10px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.drw-i h3:not(:first-child){margin-top:26px}
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:6px 0;font-size:14.5px;line-height:1.45}
+.cv .y{color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums;padding-top:1px}
+.cv .e b{display:block;font-weight:400;color:var(--ink)}
+.cv .e{color:var(--mut)}
+.drw-i p.cv-t{font-size:14.5px}
+.drw-i .cv-t:last-child{padding-bottom:26px}
+.drw-l .pf{display:flex;flex-direction:column;gap:2px}
+.drw-l .pf small{color:var(--mut);font-size:12.5px}
+@media (max-width:560px){.cv li{grid-template-columns:1fr;gap:0}.cv .y{font-size:12px}}
